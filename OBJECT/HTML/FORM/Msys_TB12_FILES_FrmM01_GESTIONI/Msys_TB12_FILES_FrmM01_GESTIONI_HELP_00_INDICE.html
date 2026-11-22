@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da Msys_TB12_FILES_FrmM01_GESTIONI_HELP_00_INDICE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Help della form unica dei servizi MSys - Guida della form GESTIONE SERVIZI</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della form GESTIONE SERVIZI</h1><p>Form <b>Msys_TB12_FILES_FrmM01_GESTIONI</b> - database Msys_TB12_FILES (progetto base)</p></header>
+<nav><a href="Msys_TB12_FILES_FrmM01_GESTIONI_HELP_00_INDICE.html" class="qui">Indice</a></nav>
+<main>
+<h1 class="pagina">Help della form unica dei servizi MSys</h1>
+<div class="box"><p><b>A cosa serve la form.</b> È la form <b>unica</b> dei servizi di tutti i microprogetti MSys. È identica in ogni
+database: all'apertura legge il <b>registro dei servizi</b> (tabelle del progetto base TB12) e mostra solo le pagine
+del progetto in cui si trova. Le personalizzazioni si fanno nel registro, mai nella form.</p></div>
+<h2>Com'è fatta</h2>
+<ul>
+<li><b>Intestazione</b>: titolo (dal registro), filtro, <b>RESET</b>, <b>HELP PAGINA</b>, <b>CLASSI</b>.</li>
+<li><b>Corpo</b>: un controllo a schede con 12 pagine fisse (<code>Pag_01</code> ... <code>Pag_12</code>), ognuna con una sottomaschera
+(<code>SottoForm_01</code> ... <code>SottoForm_12</code>). Le pagine non registrate restano nascoste.</li>
+<li><b>Codice</b>: solo tre righe (<code>Form_Load</code>, i due pulsanti); tutto il lavoro lo fa il modulo <code>MSys_TB12_Mdl03_SERVIZI</code>.</li>
+</ul>
+<h2>Il registro dei servizi</h2>
+<p>Le tre tabelle sono **fisiche in <code>Msys_TB12_FILES.mdb</code><b> e </b>collegate** in ogni microprogetto.</p>
+<table><tr><th>Tabella</th><th>Un record per</th><th>Campi principali</th></tr>
+<tr><td><code>Msys_TB12_FILES_PROGETTI</code></td><td>microprogetto</td><td><code>PROGETTO</code> (nome del database senza estensione), <code>TITOLO_FORM</code>, <code>PATH_DB</code>, <code>PAGINA_INIZIALE</code>, <code>ATTIVO</code></td></tr>
+<tr><td><code>Msys_TB12_FILES</code></td><td>pagina della form</td><td><code>PROGETTO</code>, <code>ORDINE</code> (1..12 = <code>Pag_01</code>..<code>Pag_12</code>), <code>CAPTION</code>, <code>SOTTOFORM</code>, <code>DESCRIZIONE</code> (suggerimento), <code>HELP_TIPO</code>, <code>HELP_OGGETTO</code>, <code>HELP_PAGINA</code>, <code>ATTIVO</code></td></tr>
+<tr><td><code>Msys_TB12_FILES_OGGETTI</code></td><td>oggetto da distribuire</td><td><code>ORDINE</code>, <code>TIPO</code> (<code>MODULI</code>, <code>FORMS</code>, <code>QUERY</code>, <code>REPORTS</code>, <code>MACRO</code> = si copia; <code>COLLEGA</code> = tabella da collegare), <code>NOME</code>, <code>ATTIVO</code></td></tr>
+</table>
+<p>Regole:</p>
+<ul>
+<li><code>PROGETTO</code> è il nome del file del database senza estensione (es. <code>MSys_TB99_LINK</code>): la form lo ricava da sola.</li>
+<li>Al primo avvio in un database non registrato la form aggiunge da sola il record del progetto.</li>
+<li>Se la <code>SOTTOFORM</code> indicata non esiste nel database, la pagina compare con <b>[manca]</b> nella didascalia.</li>
+<li>Se il progetto non ha pagine attive compare una sola pagina "NESSUN SERVIZIO REGISTRATO".</li>
+<li><code>(PROGETTO, ORDINE)</code> è unico: una sola riga per pagina.</li>
+</ul>
+<h2>Le pagine nel progetto base TB12</h2>
+<p>Ogni pagina ha la sua guida (pulsante <b>HELP PAGINA</b> quando la pagina è aperta, oppure i collegamenti qui sotto).</p>
+<table><tr><th>Pagina</th><th>Cosa fa</th></tr>
+<tr><td><b><a href="../Msys_TB12_FILES_FrmS01_PROGETTI/Msys_TB12_FILES_FrmS01_PROGETTI_HELP_00_INDICE.html">PROGETTI</a></b></td><td>elenco dei microprogetti. Il pulsante <b>DISTRIBUISCI</b> di ogni riga copia nel database <code>PATH_DB</code> gli oggetti attivi della pagina OGGETTI e collega le tre tabelle del registro. Il database di destinazione deve essere <b>chiuso</b>. Gli oggetti con lo stesso nome vengono sostituiti.</td></tr>
+<tr><td><b><a href="../Msys_TB12_FILES_FrmS02_SERVIZI/Msys_TB12_FILES_FrmS02_SERVIZI_HELP_00_INDICE.html">SERVIZI (PAGINE)</a></b></td><td>le pagine della form per ogni progetto: si aggiungono, si cambiano, si disattivano qui.</td></tr>
+<tr><td><b><a href="../Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE/Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_00_INDICE.html">APRI CARTELLE E FILE</a></b></td><td>naviga nelle cartelle del progetto, apre file e cartelle, apre frontend e backend. Viene distribuita a tutti i progetti (in TB99 è la pagina 5).</td></tr>
+<tr><td><b><a href="../Msys_TB12_FILES_FrmS03_OGGETTI/Msys_TB12_FILES_FrmS03_OGGETTI_HELP_00_INDICE.html">OGGETTI DA DISTRIBUIRE</a></b></td><td>il pacchetto copiato da DISTRIBUISCI: le 4 classi, il modulo <code>MSys_TB12_Mdl03_SERVIZI</code>, questa form, le 3 tabelle da collegare.</td></tr>
+</table>
+<h2>Aggiungere un nuovo microprogetto</h2>
+<ol>
+<li>Pagina <b>PROGETTI</b>: nuovo record con <code>PROGETTO</code>, <code>TITOLO_FORM</code>, <code>PATH_DB</code>.</li>
+<li>Pulsante <b>DISTRIBUISCI</b> su quella riga (database di destinazione chiuso).</li>
+<li>Pagina <b>SERVIZI</b>: una riga per ogni pagina (<code>ORDINE</code>, <code>CAPTION</code>, <code>SOTTOFORM</code> del microprogetto).
+Se il progetto ha già una vecchia form a schede, dal suo database si può eseguire nella finestra Immediata
+<code>? SERVIZI_ImportaPagineDaForm_pf("NomeVecchiaForm")</code>: registra una riga per ogni pagina con didascalia e sottomaschera.</li>
+<li>Aprire <code>Msys_TB12_FILES_FrmM01_GESTIONI</code> nel microprogetto.</li>
+</ol>
+<h2>I pulsanti di help</h2>
+<ul>
+<li><b>HELP PAGINA</b>: apre <code>&lt;progetto&gt;\OBJECT\HTML\&lt;HELP_TIPO&gt;\&lt;HELP_OGGETTO&gt;\&lt;HELP_OGGETTO&gt;_HELP_&lt;HELP_PAGINA&gt;.html</code>
+(se <code>HELP_OGGETTO</code> è vuoto usa <code>SOTTOFORM</code>); se non c'è, questa guida.</li>
+<li><b>CLASSI</b>: apre l'indice degli help delle classi <b>nel progetto base TB12</b>; la cartella si ricava dal
+collegamento della tabella <code>Msys_TB12_FILES</code>, quindi funziona da qualsiasi microprogetto.</li>
+</ul>
+<h2>Funzioni del modulo MSys_TB12_Mdl03_SERVIZI</h2>
+<table><tr><th>Funzione</th><th>Cosa fa</th></tr>
+<tr><td><code>SERVIZI_ImpostaForm_pf(Me)</code></td><td>imposta titolo, pagine e sottomaschere; restituisce le pagine attive (-1 = registro non disponibile)</td></tr>
+<tr><td><code>SERVIZI_Distribuisci_pf(percorsoDb, progetto, titolo)</code></td><td>da TB12: copia il pacchetto, collega il registro, registra il progetto; restituisce il riepilogo</td></tr>
+<tr><td><code>SERVIZI_ImportaPagineDaForm_pf(nomeForm)</code></td><td>registra le pagine di una vecchia form a schede</td></tr>
+<tr><td><code>SERVIZI_RegistraProgetto_pf(...)</code></td><td>crea il record del progetto (o ne aggiorna il percorso)</td></tr>
+<tr><td><code>SERVIZI_ApriHelpPagina_pf(Me)</code>, <code>SERVIZI_ApriHelpClassi_pf()</code></td><td>help</td></tr>
+<tr><td><code>SERVIZI_Progetto_pf()</code>, <code>SERVIZI_PercorsoTB12_pf()</code>, <code>SERVIZI_UltimoErrore_pf()</code></td><td>progetto corrente, database del registro, ultimo errore</td></tr>
+</table>
+</main>
+<footer>Guida della form GESTIONE SERVIZI - versione 1.1 del 22/11/2026 - generata il 22/11/2026 da Msys_TB12_FILES_FrmM01_GESTIONI_HELP_00_INDICE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

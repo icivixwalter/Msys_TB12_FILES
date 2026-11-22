@@ -1,0 +1,1122 @@
+Version =19
+VersionRequired =19
+Checksum =-234827586
+Begin Form
+    RecordSelectors = NotDefault
+    NavigationButtons = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =19100
+    DatasheetFontHeight =11
+    ItemSuffix =38
+    Top =480
+    Right =2568
+    Bottom =6432
+    DatasheetGridlinesColor =15062992
+    OnUnload ="[Event Procedure]"
+    RecSrcDt = Begin
+        0x8db5353698a1e640
+    End
+    GUID = Begin
+        0x9b964eda8591a145980c1cfbd62a891f
+    End
+    NameMap = Begin
+        0x0acc0e5500000000000000000000000000000000000000000c00000005000000 ,
+        0x0000000000000000000000000000
+    End
+    Caption ="APRI CARTELLE, FILE E DATABASE"
+    DatasheetFontName ="Calibri"
+    OnLoad ="[Event Procedure]"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            TextFontFamily =0
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin ListBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =2102279
+            BorderColor =13750737
+            FontName ="Aptos"
+        End
+        Begin ComboBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin FormHeader
+            Height =880
+            BackColor =15783096
+            Name ="IntestazioneMaschera"
+            GUID = Begin
+                0x2e34977fd4c1e64380dfd3c25552af6f
+            End
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =100
+                    Top =60
+                    Width =9000
+                    Height =360
+                    FontSize =12
+                    FontWeight =700
+                    Name ="Lbl_TITOLO"
+                    Caption ="APRI CARTELLE, FILE E DATABASE DEL PROGETTO"
+                    GUID = Begin
+                        0x58e2871a72c6d24aa4e4306d30faf44b
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =100
+                    Top =470
+                    Width =15500
+                    Height =340
+                    Name ="Lbl_DESCR"
+                    Caption ="Naviga nelle cartelle del progetto, apri file e cartelle, apri il frontend e i b"
+                        "ackend. Doppio clic su una cartella = entra, su un file = lo apre, su un databas"
+                        "e = nuova finestra di Access."
+                    GUID = Begin
+                        0xadb8d2b3b8885149bf6c2fa5423542bf
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =15900
+                    Top =60
+                    Width =1500
+                    Height =380
+                    Name ="Cmd_HELP"
+                    Caption ="? GUIDA"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Guida generale della pagina: a cosa serve e come si usa"
+                    GUID = Begin
+                        0x54887dd4cfcde7439c1e0678f4852b6b
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =17500
+                    Top =60
+                    Width =1500
+                    Height =380
+                    TabIndex =1
+                    Name ="Cmd_HELP_PULSANTI"
+                    Caption ="? PULSANTI"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Elenco di tutti i pulsanti della pagina con la loro funzione"
+                    GUID = Begin
+                        0xc24a8c8e141a7043811f2622b67f377e
+                    End
+                End
+            End
+        End
+        Begin Section
+            Height =8000
+            Name ="Corpo"
+            GUID = Begin
+                0xf67c72a0f10eff428496904b19ac160a
+            End
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =100
+                    Top =80
+                    Width =1100
+                    Height =300
+                    FontWeight =700
+                    Name ="Lbl_PROGETTO"
+                    Caption ="PROGETTO"
+                    GUID = Begin
+                        0x94605324410f19409800d487c66c16a7
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    ListWidth =9500
+                    Left =1250
+                    Top =60
+                    Width =3300
+                    Height =320
+                    GUID = Begin
+                        0xd81bc971f39c2f4184520f55968727b0
+                    End
+                    Name ="Cbo_PROGETTO"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="3000;6500"
+                    AfterUpdate ="[Event Procedure]"
+                    ControlTipText ="Progetto mostrato: all'apertura e' quello in cui si trova la form (ospite); si p"
+                        "uo' scegliere un altro progetto del registro TB12"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =4650
+                    Top =40
+                    Width =1300
+                    Height =360
+                    TabIndex =1
+                    Name ="Cmd_OSPITE"
+                    Caption ="OSPITE"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Torna al progetto in cui si trova questa form"
+                    GUID = Begin
+                        0xfe1a02f68e4644438cdecac7e504fbe1
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =6150
+                    Top =80
+                    Width =1500
+                    Height =300
+                    Name ="Lbl_CART_PROG"
+                    Caption ="Cartella progetto"
+                    GUID = Begin
+                        0x23fbf6e4e3b8c74b81f0173c236f3f06
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7700
+                    Top =60
+                    Width =11250
+                    Height =320
+                    TabIndex =2
+                    BackColor =15527148
+                    Name ="Txt_CARTELLA_PROGETTO"
+                    ControlTipText ="Cartella del progetto: quella che contiene MDB (oppure la cartella del database)"
+                    GUID = Begin
+                        0x7be8e0c5cc23154891ea958a5118043c
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =100
+                    Top =520
+                    Width =5000
+                    Height =300
+                    FontWeight =700
+                    Name ="Lbl_DB"
+                    Caption ="DATABASE DEL PROGETTO"
+                    GUID = Begin
+                        0x0048c3cc74eea640b351848776bf728a
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5900
+                    Top =490
+                    Width =400
+                    Height =330
+                    TabIndex =3
+                    Name ="Cmd_HELP_DB"
+                    Caption ="?"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Help: frontend, backend, registro TB12 e altri database"
+                    GUID = Begin
+                        0xe2e4eb737a148944a83219394fb6f0df
+                    End
+                End
+                Begin ListBox
+                    RowSourceTypeInt =4
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =4
+                    Left =100
+                    Top =850
+                    Width =6200
+                    Height =2600
+                    TabIndex =4
+                    BoundColumn =3
+                    Name ="Lst_DATABASE"
+                    RowSourceType ="TB12_ListaDatabase"
+                    ColumnWidths ="2500;2300;900;0"
+                    OnDblClick ="[Event Procedure]"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Database del progetto: doppio clic = apre in una nuova finestra di Access; clic "
+                        "= lo seleziona"
+                    GUID = Begin
+                        0x66daba3290a6224eae743ac03dbb80fb
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =100
+                    Top =3530
+                    Width =3000
+                    Height =420
+                    TabIndex =5
+                    Name ="Cmd_APRI_DB"
+                    Caption ="APRI DATABASE"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Apre il database selezionato in una nuova finestra di Access"
+                    GUID = Begin
+                        0xb7e82564962fa546ab32313d7aeb731a
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =3300
+                    Top =3530
+                    Width =3000
+                    Height =420
+                    TabIndex =6
+                    Name ="Cmd_CARTELLA_DB"
+                    Caption ="VAI ALLA SUA CARTELLA"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Mostra nell'elenco a destra la cartella del database selezionato"
+                    GUID = Begin
+                        0x651075f9d217e94c81344ad522434627
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =100
+                    Top =4150
+                    Width =6200
+                    Height =300
+                    FontWeight =700
+                    Name ="Lbl_VAI"
+                    Caption ="VAI ALLE CARTELLE DEL PROGETTO"
+                    GUID = Begin
+                        0x396c08ee69d3a944a153488cb202929b
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =100
+                    Top =4500
+                    Width =2000
+                    Height =420
+                    TabIndex =7
+                    Name ="Cmd_VAI_PROGETTO"
+                    Caption ="PROGETTO"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Cartella principale del progetto"
+                    GUID = Begin
+                        0x9ba62c0fc883784eabc9c95297ddc3e4
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2200
+                    Top =4500
+                    Width =2000
+                    Height =420
+                    TabIndex =8
+                    Name ="Cmd_VAI_MDB"
+                    Caption ="MDB"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Cartella del database del progetto"
+                    GUID = Begin
+                        0xcf7994cda447034fadd6e2145b8d647c
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =4300
+                    Top =4500
+                    Width =2000
+                    Height =420
+                    TabIndex =9
+                    Name ="Cmd_VAI_OBJECT"
+                    Caption ="OBJECT"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Cartella OBJECT del progetto (sorgenti in testo, help)"
+                    GUID = Begin
+                        0x75b58f25ffcbe24da05b27e5289e950c
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =100
+                    Top =5000
+                    Width =2000
+                    Height =420
+                    TabIndex =10
+                    Name ="Cmd_VAI_HTML"
+                    Caption ="HELP HTML"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Cartella OBJECT\\HTML degli help del progetto"
+                    GUID = Begin
+                        0x5ba9b45dbbcf0743a66a69bc66de1474
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2200
+                    Top =5000
+                    Width =2000
+                    Height =420
+                    TabIndex =11
+                    Name ="Cmd_VAI_LOGS"
+                    Caption ="LOGS"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Cartella Logs del database (log delle classi)"
+                    GUID = Begin
+                        0x4bb7f01a5adb5448a5458b4a39ca3fb4
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =100
+                    Top =5600
+                    Width =6200
+                    Height =900
+                    FontSize =8
+                    Name ="Lbl_NOTA"
+                    Caption ="I database si aprono sempre in una nuova finestra di Access. Stato: aperto = esi"
+                        "ste il file di blocco (.ldb), MANCA = il file non esiste."
+                    GUID = Begin
+                        0x232b91511d476c4590e2d08c82c4d0d1
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =6600
+                    Top =520
+                    Width =4000
+                    Height =300
+                    FontWeight =700
+                    Name ="Lbl_NAV"
+                    Caption ="CARTELLA MOSTRATA"
+                    GUID = Begin
+                        0x06fd3119628943459b79451d5493264e
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =18550
+                    Top =490
+                    Width =400
+                    Height =330
+                    TabIndex =12
+                    Name ="Cmd_HELP_NAV"
+                    Caption ="?"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Help: come navigare tra cartelle e file"
+                    GUID = Begin
+                        0x94e591adae834b4286f6d76573021e22
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =6600
+                    Top =850
+                    Width =8200
+                    Height =330
+                    TabIndex =13
+                    Name ="Txt_CARTELLA"
+                    AfterUpdate ="[Event Procedure]"
+                    ControlTipText ="Cartella mostrata: si puo' scrivere un percorso e premere Invio"
+                    GUID = Begin
+                        0x0d12003021ff0e499a96d20aef27c7bc
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =14900
+                    Top =830
+                    Width =900
+                    Height =370
+                    TabIndex =14
+                    Name ="Cmd_SU"
+                    Caption ="SU"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Cartella superiore"
+                    GUID = Begin
+                        0x9b0288a3f772864dac02e1d3d82da558
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =15900
+                    Top =830
+                    Width =1500
+                    Height =370
+                    TabIndex =15
+                    Name ="Cmd_SFOGLIA"
+                    Caption ="SFOGLIA..."
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Sceglie la cartella da mostrare con la finestra di Windows"
+                    GUID = Begin
+                        0xaa9eab0e3662344b8ad7a0134d223ffa
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =17500
+                    Top =830
+                    Width =1450
+                    Height =370
+                    TabIndex =16
+                    Name ="Cmd_ESPLORA"
+                    Caption ="ESPLORA"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Apre la cartella mostrata in Esplora file"
+                    GUID = Begin
+                        0x6416baee6633f84e9c876dc2ba14f87f
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =6600
+                    Top =1290
+                    Width =1100
+                    Height =300
+                    Name ="Lbl_FILTRO"
+                    Caption ="Filtro file"
+                    GUID = Begin
+                        0x167375d09ccb784ea7b8f030a80817d5
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7750
+                    Top =1270
+                    Width =1800
+                    Height =320
+                    TabIndex =17
+                    Name ="Txt_FILTRO"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="\"*\""
+                    ControlTipText ="Filtro dei file, es. *.mdb  *.pdf  *TB99*  (le cartelle si vedono sempre); Invio"
+                        " per applicarlo"
+                    GUID = Begin
+                        0x8330dc91b2b8ac4bb9c94332725de14f
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =9650
+                    Top =1250
+                    Width =1400
+                    Height =360
+                    TabIndex =18
+                    Name ="Cmd_AGGIORNA"
+                    Caption ="AGGIORNA"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Rilegge database e contenuto della cartella"
+                    GUID = Begin
+                        0x5db999befb5cb04e81c6426eb3c38578
+                    End
+                End
+                Begin ListBox
+                    RowSourceTypeInt =4
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =4
+                    Left =6600
+                    Top =1680
+                    Width =12350
+                    Height =4850
+                    TabIndex =19
+                    BoundColumn =3
+                    Name ="Lst_CONTENUTO"
+                    RowSourceType ="TB12_ListaContenuto"
+                    ColumnWidths ="1300;7300;3300;0"
+                    OnDblClick ="[Event Procedure]"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Contenuto della cartella: doppio clic su una cartella = entra, su un file = lo a"
+                        "pre"
+                    GUID = Begin
+                        0xde6ec0db1a0ec04db9040c3dee0dba65
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =6600
+                    Top =6650
+                    Width =1100
+                    Height =300
+                    Name ="Lbl_SEL"
+                    Caption ="Selezionato"
+                    GUID = Begin
+                        0x7358f59181d0ec4988000db325f3e826
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7750
+                    Top =6630
+                    Width =11200
+                    Height =320
+                    TabIndex =20
+                    BackColor =15527148
+                    Name ="Txt_SELEZIONATO"
+                    ControlTipText ="Percorso dell'ultimo elemento selezionato (cartella, file o database)"
+                    GUID = Begin
+                        0x8be0416dd7e3ba40ba2bd2da4999696f
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =6600
+                    Top =7050
+                    Width =2000
+                    Height =420
+                    TabIndex =21
+                    Name ="Cmd_APRI"
+                    Caption ="APRI"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Apre l'elemento selezionato: cartella in Esplora file, database in Access, file "
+                        "con il suo programma"
+                    GUID = Begin
+                        0x3109f3eaf6960e4fbd158eea9aec0efb
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =8700
+                    Top =7050
+                    Width =2600
+                    Height =420
+                    TabIndex =22
+                    Name ="Cmd_SCEGLI_FILE"
+                    Caption ="SCEGLI E APRI FILE..."
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Sceglie un file con la finestra di Windows (partendo dalla cartella mostrata) e "
+                        "lo apre"
+                    GUID = Begin
+                        0x6dfe07d36a245f459a28aff73a069437
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =11400
+                    Top =7050
+                    Width =2000
+                    Height =420
+                    TabIndex =23
+                    Name ="Cmd_PROPRIETA"
+                    Caption ="PROPRIETÀ"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Informazioni sul file o sulla cartella selezionata"
+                    GUID = Begin
+                        0x12976e46eb2c304e90857041e3c653a6
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =13500
+                    Top =7050
+                    Width =2300
+                    Height =420
+                    TabIndex =24
+                    Name ="Cmd_COPIA_PERCORSO"
+                    Caption ="COPIA PERCORSO"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Copia negli appunti il percorso selezionato"
+                    GUID = Begin
+                        0xfa84c5fd2c2f7245859fdcd6be47a015
+                    End
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    OverlapFlags =85
+                    Left =100
+                    Top =7600
+                    Width =18850
+                    Height =300
+                    ForeColor =8388608
+                    Name ="Lbl_STATO"
+                    GUID = Begin
+                        0xf42d2a00d28ce340a04286e0af6807c8
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            Name ="PièDiPaginaMaschera"
+            GUID = Begin
+                0xd87a304787c9ac4493220e3b66ad8d8d
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+'==================================================================================================
+' Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE  -  apre cartelle, file e database del progetto ospite
+'  USO      : sottomaschera di una pagina della form unica Msys_TB12_FILES_FrmM01_GESTIONI (o form autonoma).
+'             Si distribuisce a tutti i progetti: nessun percorso e' scritto nel codice.
+'  PROGETTO : all'apertura e' il database in cui si trova la form (progetto ospite). Dalla casella PROGETTO
+'             si passa a un altro progetto del registro Msys_TB12_FILES_PROGETTI (campo PATH_DB).
+'  CARTELLE : cartella del progetto = quella sopra MDB (convenzione MSys <progetto>\MDB\<db>.mdb),
+'             altrimenti la cartella del database.
+'  DATABASE : il database del progetto, i BACKEND (database delle sue tabelle collegate), il REGISTRO TB12
+'             e gli altri database della sua cartella (es. frontend GE_...).
+'  CLASSE   : MSys_TB12_Cls02_FILE (elenchi, apertura con ShellExecuteW, proprieta', finestre di scelta)
+'  MODULO   : MSys_TB12_Mdl03_SERVIZI (registro dei progetti, help)
+'  HELP     : OBJECT\HTML\FORM\Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE\  (nel progetto o in TB12)
+'             00_INDICE generale, 01_NAVIGAZIONE, 02_DATABASE, 03_PULSANTI
+'  VERSIONE : 2.0 - 2026-11-22 (riscritta sulle classi TB12; la 1.0 e' ..._OLD_2026_11_22)
+'  INDICE
+'    #01# variabili                      #02# apertura e chiusura della form
+'    #03# progetto: scelta e cartelle    #04# database del progetto
+'    #05# navigazione nelle cartelle     #06# funzioni di riempimento delle caselle di riepilogo
+'    #07# apertura e proprieta'          #08# pulsanti help          #90# funzioni private
+'==================================================================================================
+
+'#01# variabili ------------------------------------------------------------------------------------
+Private m_File As MSys_TB12_Cls02_FILE
+Private m_DbProgetto_s As String      ' database principale del progetto scelto
+Private m_CartProg_s As String        ' cartella del progetto (sopra MDB)
+Private m_CartDb_s As String          ' cartella del database del progetto
+Private m_Cartella_s As String        ' cartella mostrata nell'elenco
+Private m_Cont() As String            ' contenuto (colonna, riga): 0 tipo, 1 nome, 2 dimensione e data, 3 percorso
+Private m_NCont As Long
+Private m_Db() As String              ' database (colonna, riga): 0 ruolo, 1 nome, 2 stato, 3 percorso
+Private m_DbTab() As Long             ' numero di tabelle collegate per riga
+Private m_NDb As Long
+Private m_IdLista As Long            ' identificativo unico a ogni riempimento degli elenchi (Access non riusa dati vecchi)
+
+'#02# apertura e chiusura ---------------------------------------------------------------------------
+Private Sub Form_Load()
+    Set m_File = New MSys_TB12_Cls02_FILE
+    CaricaProgetti
+    Me.Cbo_PROGETTO = SERVIZI_Progetto_pf()
+    ImpostaProgetto CurrentProject.FullName
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    Set m_File = Nothing
+End Sub
+
+'#03# progetto ---------------------------------------------------------------------------------------
+Private Sub CaricaProgetti()
+'#03.01# progetti del registro; senza registro solo il progetto ospite
+    If SERVIZI_TabelleOk_pf() Then
+        Me.Cbo_PROGETTO.RowSourceType = "Table/Query"
+        Me.Cbo_PROGETTO.RowSource = "SELECT PROGETTO, PATH_DB FROM " & SERVIZI_TAB_PROGETTI & _
+                                    " WHERE ATTIVO=True OR PROGETTO=" & Sq(SERVIZI_Progetto_pf()) & " ORDER BY PROGETTO"
+    Else
+        Me.Cbo_PROGETTO.RowSourceType = "Value List"
+        Me.Cbo_PROGETTO.RowSource = Sq2(SERVIZI_Progetto_pf()) & ";" & Sq2(CurrentProject.FullName)
+    End If
+End Sub
+
+Private Sub Cbo_PROGETTO_AfterUpdate()
+'#03.02# cambio di progetto: il progetto ospite usa sempre il database aperto
+    Dim p As String
+    If StrComp(Nz(Me.Cbo_PROGETTO, ""), SERVIZI_Progetto_pf(), vbTextCompare) = 0 Then
+        p = CurrentProject.FullName
+    Else
+        p = Nz(Me.Cbo_PROGETTO.Column(1), "")
+    End If
+    If Len(p) = 0 Then
+        Stato "Il progetto " & Me.Cbo_PROGETTO & " non ha PATH_DB nel registro (pagina PROGETTI della TB12)."
+        Exit Sub
+    End If
+    ImpostaProgetto p
+    If Not m_File.FileEsiste(p) Then Stato "Attenzione: il database registrato non esiste: " & p
+End Sub
+
+Private Sub Cmd_OSPITE_Click()
+'#03.03# torna al progetto ospite
+    Me.Cbo_PROGETTO = SERVIZI_Progetto_pf()
+    ImpostaProgetto CurrentProject.FullName
+End Sub
+
+Private Sub ImpostaProgetto(ByVal percorsoDb As String)
+'#03.04# cartelle del progetto, elenco dei database, cartella del progetto nell'elenco
+    m_DbProgetto_s = percorsoDb
+    m_CartDb_s = m_File.GetFolderPath(percorsoDb)
+    m_CartProg_s = CartellaProgetto(m_CartDb_s)
+    Me.Txt_CARTELLA_PROGETTO = m_CartProg_s
+    CaricaDatabase
+    If m_File.CartellaEsiste(m_CartProg_s) Then VaiA m_CartProg_s Else VaiA m_CartDb_s
+End Sub
+
+Private Function CartellaProgetto(ByVal cartDb As String) As String
+'#03.05# <progetto>\MDB -> <progetto>; se la cartella non si chiama MDB e' il progetto stesso
+    Dim s As String
+    s = cartDb
+    If Len(s) > 3 And Right$(s, 1) = "\" Then s = Left$(s, Len(s) - 1)
+    If UCase$(Mid$(s, InStrRev(s, "\") + 1)) = "MDB" And InStrRev(s, "\") > 3 Then
+        CartellaProgetto = Left$(s, InStrRev(s, "\") - 1)
+    Else
+        CartellaProgetto = s
+    End If
+End Function
+
+'#04# database del progetto ---------------------------------------------------------------------------
+Private Sub CaricaDatabase()
+'#04.01# database principale, backend dei collegamenti, registro TB12, altri database della cartella
+    Dim db As DAO.database, td As DAO.TableDef, p As String, v As Variant, bEst As Boolean, sTB12 As String
+    m_NDb = 0
+    ReDim m_Db(0 To 3, 0 To 19): ReDim m_DbTab(0 To 19)
+    sTB12 = SERVIZI_PercorsoTB12_pf()
+    If StrComp(m_DbProgetto_s, CurrentProject.FullName, vbTextCompare) = 0 Then
+        AggiungiDb "QUESTO DATABASE", m_DbProgetto_s, False
+        Set db = CurrentDb
+    Else
+        AggiungiDb "DATABASE DEL PROGETTO", m_DbProgetto_s, False
+        If m_File.FileEsiste(m_DbProgetto_s) Then
+            On Error Resume Next
+            Set db = DBEngine.OpenDatabase(m_DbProgetto_s, False, True)
+            On Error GoTo 0
+            bEst = True
+        End If
+    End If
+    '#04.02# backend = database da cui vengono le tabelle collegate
+    If db Is Nothing Then
+        Stato "Non riesco a leggere i collegamenti di " & m_DbProgetto_s
+    Else
+        For Each td In db.TableDefs
+            p = PercorsoDaConnect(td.Connect)
+            If Len(p) > 0 Then AggiungiDb IIf(StrComp(p, sTB12, vbTextCompare) = 0, "REGISTRO TB12", "BACKEND"), p, True
+        Next td
+        If bEst Then db.Close
+        Set db = Nothing
+    End If
+    '#04.03# altri database della cartella (frontend, copie, ...)
+    For Each v In m_File.ElencoFile(m_CartDb_s, "*.mdb")
+        AggiungiDb "ALTRO DB NELLA CARTELLA", CStr(v), False
+    Next v
+    For Each v In m_File.ElencoFile(m_CartDb_s, "*.accdb")
+        AggiungiDb "ALTRO DB NELLA CARTELLA", CStr(v), False
+    Next v
+    Me.Lst_DATABASE.Requery
+End Sub
+
+Private Sub AggiungiDb(ByVal ruolo As String, ByVal percorso As String, ByVal contaTabella As Boolean)
+'#04.04# una riga per database (senza doppioni); per i backend conta le tabelle collegate
+    Dim i As Long
+    For i = 0 To m_NDb - 1
+        If StrComp(m_Db(3, i), percorso, vbTextCompare) = 0 Then
+            If contaTabella Then m_DbTab(i) = m_DbTab(i) + 1: m_Db(0, i) = RuoloTesto(m_Db(0, i), m_DbTab(i))
+            Exit Sub
+        End If
+    Next i
+    If m_NDb > UBound(m_Db, 2) Then ReDim Preserve m_Db(0 To 3, 0 To m_NDb + 20): ReDim Preserve m_DbTab(0 To m_NDb + 20)
+    m_DbTab(m_NDb) = IIf(contaTabella, 1, 0)
+    m_Db(0, m_NDb) = RuoloTesto(ruolo, m_DbTab(m_NDb))
+    m_Db(1, m_NDb) = m_File.GetFileName(percorso)
+    m_Db(2, m_NDb) = StatoDb(percorso)
+    m_Db(3, m_NDb) = percorso
+    m_NDb = m_NDb + 1
+End Sub
+
+Private Function RuoloTesto(ByVal ruolo As String, ByVal nTab As Long) As String
+    If InStr(ruolo, " (") > 0 Then ruolo = Left$(ruolo, InStr(ruolo, " (") - 1)
+    If nTab > 0 Then RuoloTesto = ruolo & " (" & nTab & " tab.)" Else RuoloTesto = ruolo
+End Function
+
+Private Function StatoDb(ByVal percorso As String) As String
+'#04.05# manca / aperto (file di blocco presente) / chiuso
+    If Not m_File.FileEsiste(percorso) Then StatoDb = "MANCA": Exit Function
+    If m_File.FileEsiste(FileBlocco(percorso)) Then StatoDb = "aperto" Else StatoDb = "chiuso"
+End Function
+
+Private Sub Lst_DATABASE_Click()
+    Me.Txt_SELEZIONATO = Me.Lst_DATABASE
+End Sub
+
+Private Sub Lst_DATABASE_DblClick(Cancel As Integer)
+    ApriDatabase Nz(Me.Lst_DATABASE, "")
+End Sub
+
+Private Sub Cmd_APRI_DB_Click()
+    If IsNull(Me.Lst_DATABASE) Then Stato "Scegliere un database nell'elenco DATABASE DEL PROGETTO.": Exit Sub
+    ApriDatabase Me.Lst_DATABASE
+End Sub
+
+Private Sub Cmd_CARTELLA_DB_Click()
+    If IsNull(Me.Lst_DATABASE) Then Stato "Scegliere un database nell'elenco DATABASE DEL PROGETTO.": Exit Sub
+    VaiA m_File.GetFolderPath(Me.Lst_DATABASE)
+End Sub
+
+'#05# navigazione --------------------------------------------------------------------------------------
+Private Sub VaiA(ByVal cartella As String)
+'#05.01# mostra il contenuto di una cartella
+    cartella = Trim$(cartella)
+    If Len(cartella) = 0 Then Exit Sub
+    If Len(cartella) > 3 And Right$(cartella, 1) = "\" Then cartella = Left$(cartella, Len(cartella) - 1)
+    If Len(cartella) = 2 And Right$(cartella, 1) = ":" Then cartella = cartella & "\"
+    If Not m_File.CartellaEsiste(cartella) Then
+        Stato "Cartella non trovata: " & cartella
+        Me.Txt_CARTELLA = m_Cartella_s
+        Exit Sub
+    End If
+    m_Cartella_s = cartella
+    Me.Txt_CARTELLA = cartella
+    CaricaContenuto
+End Sub
+
+Private Sub CaricaContenuto()
+'#05.02# prima le sottocartelle, poi i file che rispettano il filtro
+    Dim v As Variant, sFiltro As String, nCart As Long, s As String
+    sFiltro = Trim$(Nz(Me.Txt_FILTRO, ""))
+    If Len(sFiltro) = 0 Then sFiltro = "*"
+    m_NCont = 0
+    ReDim m_Cont(0 To 3, 0 To 99)
+    For Each v In m_File.ElencoCartelle(m_Cartella_s)
+        s = CStr(v)
+        AggiungiCont "[cartella]", m_File.GetFileName(s), vbNullString, s
+        nCart = nCart + 1
+    Next v
+    For Each v In m_File.ElencoFile(m_Cartella_s, sFiltro)
+        s = CStr(v)
+        AggiungiCont UCase$(m_File.GetFileExtension(s)), m_File.GetFileName(s), _
+                     m_File.GetFileSizeFormatted(s) & "   " & Format$(m_File.DataModifica(s), "dd/mm/yyyy hh:nn"), s
+    Next v
+    Me.Lst_CONTENUTO.Requery
+    Me.Txt_SELEZIONATO = Null
+    Stato nCart & " cartelle e " & (m_NCont - nCart) & " file" & IIf(sFiltro <> "*", " (filtro " & sFiltro & ")", "") & _
+          " in " & m_Cartella_s
+End Sub
+
+Private Sub AggiungiCont(ByVal tipo As String, ByVal nome As String, ByVal info As String, ByVal percorso As String)
+    If m_NCont > UBound(m_Cont, 2) Then ReDim Preserve m_Cont(0 To 3, 0 To m_NCont + 200)
+    m_Cont(0, m_NCont) = tipo: m_Cont(1, m_NCont) = nome: m_Cont(2, m_NCont) = info: m_Cont(3, m_NCont) = percorso
+    m_NCont = m_NCont + 1
+End Sub
+
+Private Sub Txt_CARTELLA_AfterUpdate()
+    VaiA Nz(Me.Txt_CARTELLA, "")
+End Sub
+
+Private Sub Txt_FILTRO_AfterUpdate()
+    CaricaContenuto
+End Sub
+
+Private Sub Cmd_SU_Click()
+'#05.03# cartella superiore
+    Dim p As Long
+    If Len(m_Cartella_s) <= 3 Then Stato "Sei gia' nella radice del disco.": Exit Sub
+    p = InStrRev(m_Cartella_s, "\")
+    If p <= 3 Then VaiA Left$(m_Cartella_s, 3) Else VaiA Left$(m_Cartella_s, p - 1)
+End Sub
+
+Private Sub Cmd_AGGIORNA_Click()
+    CaricaDatabase
+    CaricaContenuto
+End Sub
+
+Private Sub Cmd_SFOGLIA_Click()
+    Dim s As String
+    s = m_File.SelezionaCartella(m_Cartella_s, "Scegli la cartella da mostrare")
+    If Len(s) > 0 Then VaiA s
+End Sub
+
+Private Sub Cmd_ESPLORA_Click()
+    If Not m_File.ApriCartella(m_Cartella_s) Then Stato "Impossibile aprire Esplora file: " & m_File.UltimoErrore
+End Sub
+
+Private Sub Cmd_VAI_PROGETTO_Click()
+    VaiA m_CartProg_s
+End Sub
+Private Sub Cmd_VAI_MDB_Click()
+    VaiA m_CartDb_s
+End Sub
+Private Sub Cmd_VAI_OBJECT_Click()
+    VaiA m_File.UnisciPercorso(m_CartProg_s, "OBJECT")
+End Sub
+Private Sub Cmd_VAI_HTML_Click()
+    VaiA m_File.UnisciPercorso(m_CartProg_s, "OBJECT\HTML")
+End Sub
+Private Sub Cmd_VAI_LOGS_Click()
+    VaiA m_File.UnisciPercorso(m_CartDb_s, "Logs")
+End Sub
+
+Private Sub Lst_CONTENUTO_Click()
+    Me.Txt_SELEZIONATO = Me.Lst_CONTENUTO
+End Sub
+
+Private Sub Lst_CONTENUTO_DblClick(Cancel As Integer)
+'#05.04# doppio clic: cartella = entra, file = apre
+    If IsNull(Me.Lst_CONTENUTO) Then Exit Sub
+    If Me.Lst_CONTENUTO.Column(0) = "[cartella]" Then VaiA Me.Lst_CONTENUTO Else ApriPercorso Me.Lst_CONTENUTO
+End Sub
+
+'#06# funzioni di riempimento (RowSourceType = nome della funzione) --------------------------------------
+Public Function TB12_ListaContenuto(fld As Control, ID As Variant, row As Variant, col As Variant, code As Variant) As Variant
+    Select Case code
+        Case acLBInitialize:     TB12_ListaContenuto = True
+        Case acLBOpen:           m_IdLista = m_IdLista + 1: TB12_ListaContenuto = m_IdLista
+        Case acLBGetRowCount:    TB12_ListaContenuto = m_NCont
+        Case acLBGetColumnCount: TB12_ListaContenuto = 4
+        Case acLBGetColumnWidth: TB12_ListaContenuto = -1
+        Case acLBGetValue:       TB12_ListaContenuto = m_Cont(col, row)
+    End Select
+End Function
+
+Public Function TB12_ListaDatabase(fld As Control, ID As Variant, row As Variant, col As Variant, code As Variant) As Variant
+    Select Case code
+        Case acLBInitialize:     TB12_ListaDatabase = True
+        Case acLBOpen:           m_IdLista = m_IdLista + 1: TB12_ListaDatabase = m_IdLista
+        Case acLBGetRowCount:    TB12_ListaDatabase = m_NDb
+        Case acLBGetColumnCount: TB12_ListaDatabase = 4
+        Case acLBGetColumnWidth: TB12_ListaDatabase = -1
+        Case acLBGetValue:       TB12_ListaDatabase = m_Db(col, row)
+    End Select
+End Function
+
+'#07# apertura e proprieta' ------------------------------------------------------------------------------
+Private Sub Cmd_APRI_Click()
+    ApriPercorso Nz(Me.Txt_SELEZIONATO, "")
+End Sub
+
+Private Sub Cmd_SCEGLI_FILE_Click()
+'#07.01# finestra di scelta del file nella cartella mostrata, poi apertura
+    Dim s As String
+    s = m_File.SelezionaFile("Tutti i file (*.*)", "*.*", m_Cartella_s, "Scegli il file da aprire")
+    If Len(s) = 0 Then Exit Sub
+    VaiA m_File.GetFolderPath(s)
+    Me.Txt_SELEZIONATO = s
+    ApriPercorso s
+End Sub
+
+Private Sub Cmd_PROPRIETA_Click()
+'#07.02# scheda del file (classe FILE) o riepilogo della cartella
+    Dim p As String
+    p = Nz(Me.Txt_SELEZIONATO, "")
+    If Len(p) = 0 Then Stato "Selezionare prima un file, una cartella o un database.": Exit Sub
+    If m_File.CartellaEsiste(p) Then
+        MsgBox "Cartella: " & p & vbCrLf & _
+               "Sottocartelle: " & m_File.ElencoCartelle(p).Count & vbCrLf & _
+               "File: " & m_File.ElencoFile(p).Count & vbCrLf & _
+               "Ultima modifica: " & Format$(m_File.DataModifica(p), "dd/mm/yyyy hh:nn:ss") & vbCrLf & _
+               "Attributi: " & m_File.AttributiTesto(p), vbInformation, "Informazioni sulla cartella"
+    Else
+        m_File.MostraProprietaFile p
+    End If
+End Sub
+
+Private Sub Cmd_COPIA_PERCORSO_Click()
+'#07.03# copia negli appunti il percorso selezionato
+    If Len(Nz(Me.Txt_SELEZIONATO, "")) = 0 Then Stato "Nessun percorso da copiare.": Exit Sub
+    Me.Txt_SELEZIONATO.SetFocus
+    Me.Txt_SELEZIONATO.SelStart = 0
+    Me.Txt_SELEZIONATO.SelLength = Len(Me.Txt_SELEZIONATO)
+    DoCmd.RunCommand acCmdCopy
+    Stato "Percorso copiato negli appunti: " & Me.Txt_SELEZIONATO
+End Sub
+
+Private Sub ApriPercorso(ByVal p As String)
+'#07.04# cartella = Esplora file; database = nuova finestra di Access; altri file = programma associato
+    Dim ext As String
+    If Len(p) = 0 Then Stato "Selezionare prima un file o una cartella.": Exit Sub
+    ext = LCase$(m_File.GetFileExtension(p))
+    If Not m_File.CartellaEsiste(p) And (ext = "mdb" Or ext = "accdb" Or ext = "mde" Or ext = "accde") Then
+        ApriDatabase p
+    ElseIf m_File.ApriFile(p) Then
+        Stato "Aperto: " & p
+    Else
+        Stato "Impossibile aprire: " & p & "   " & m_File.UltimoErrore
+    End If
+End Sub
+
+Private Sub ApriDatabase(ByVal p As String)
+'#07.05# il database si apre in una NUOVA finestra di Access (programma associato al file)
+    If Len(p) = 0 Then Exit Sub
+    If Not m_File.FileEsiste(p) Then MsgBox "Database non trovato:" & vbCrLf & p, vbExclamation, Me.Name: Exit Sub
+    If StrComp(p, CurrentProject.FullName, vbTextCompare) = 0 Then
+        If MsgBox("E' il database in cui stai lavorando." & vbCrLf & _
+                  "Aprirne una seconda copia in un'altra finestra di Access?", vbQuestion + vbYesNo, Me.Name) = vbNo Then Exit Sub
+    ElseIf m_File.FileEsiste(FileBlocco(p)) Then
+        If MsgBox("Il database risulta gia' aperto (c'e' il file di blocco):" & vbCrLf & p & vbCrLf & vbCrLf & _
+                  "Aprirlo comunque in un'altra finestra di Access?", vbQuestion + vbYesNo, Me.Name) = vbNo Then Exit Sub
+    End If
+    If m_File.ApriFile(p) Then Stato "Avviato Access con " & p Else Stato "Impossibile aprire " & p & "   " & m_File.UltimoErrore
+End Sub
+
+'#08# pulsanti help --------------------------------------------------------------------------------------
+Private Sub Cmd_HELP_Click()
+    SERVIZI_ApriHelpOggetto_pf "FORM", Me.Name, "00_INDICE"
+End Sub
+Private Sub Cmd_HELP_NAV_Click()
+    SERVIZI_ApriHelpOggetto_pf "FORM", Me.Name, "01_NAVIGAZIONE"
+End Sub
+Private Sub Cmd_HELP_DB_Click()
+    SERVIZI_ApriHelpOggetto_pf "FORM", Me.Name, "02_DATABASE"
+End Sub
+Private Sub Cmd_HELP_PULSANTI_Click()
+    SERVIZI_ApriHelpOggetto_pf "FORM", Me.Name, "03_PULSANTI"
+End Sub
+
+'#90# funzioni private -----------------------------------------------------------------------------------
+Private Sub Stato(ByVal s As String)
+    Me.Lbl_STATO.Caption = s
+End Sub
+
+Private Function PercorsoDaConnect(ByVal sCon As String) As String
+'   ";DATABASE=C:\...\x.mdb" -> "C:\...\x.mdb"  (vuoto per tabelle locali o ODBC)
+    Dim p As Long
+    p = InStr(1, sCon, "DATABASE=", vbTextCompare)
+    If p = 0 Or InStr(1, sCon, "ODBC", vbTextCompare) > 0 Then Exit Function
+    sCon = Mid$(sCon, p + 9)
+    If InStr(sCon, ";") > 0 Then sCon = Left$(sCon, InStr(sCon, ";") - 1)
+    PercorsoDaConnect = sCon
+End Function
+
+Private Function FileBlocco(ByVal percorsoDb As String) As String
+'   x.mdb -> x.ldb   x.accdb -> x.laccdb
+    Dim p As Long
+    p = InStrRev(percorsoDb, ".")
+    If p = 0 Then Exit Function
+    If LCase$(Mid$(percorsoDb, p + 1)) = "accdb" Then FileBlocco = Left$(percorsoDb, p) & "laccdb" Else FileBlocco = Left$(percorsoDb, p) & "ldb"
+End Function
+
+Private Function Sq(ByVal s As String) As String
+    Sq = "'" & Replace(s, "'", "''") & "'"
+End Function
+
+Private Function Sq2(ByVal s As String) As String
+    Sq2 = """" & Replace(s, """", """""") & """"
+End Function

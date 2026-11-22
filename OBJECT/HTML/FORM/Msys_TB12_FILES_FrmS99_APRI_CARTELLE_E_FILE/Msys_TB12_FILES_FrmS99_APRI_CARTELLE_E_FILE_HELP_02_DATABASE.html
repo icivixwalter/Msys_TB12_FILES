@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_02_DATABASE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>APRI CARTELLE E FILE - frontend e backend - Guida della sottomaschera APRI CARTELLE E FILE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della sottomaschera APRI CARTELLE E FILE</h1><p>Sottomaschera <b>Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE</b> - si distribuisce a tutti i progetti MSys</p></header>
+<nav><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_00_INDICE.html">Guida generale</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_01_NAVIGAZIONE.html">Navigazione</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_02_DATABASE.html" class="qui">Database</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_03_PULSANTI.html">Pulsanti</a></nav>
+<main>
+<h1 class="pagina">APRI CARTELLE E FILE - frontend e backend</h1>
+<div class="box"><p><b>In breve.</b> L'elenco DATABASE DEL PROGETTO mostra tutti i database che riguardano il progetto: quello in cui stai
+lavorando, i <b>backend</b> da cui arrivano le sue tabelle collegate, il <b>registro TB12</b> e gli altri database della
+sua cartella (per esempio il frontend <code>GE_...</code>). Doppio clic = si apre in una nuova finestra di Access.</p></div>
+<h2>Come viene costruito l'elenco</h2>
+<ol>
+<li><b>Il database del progetto</b>: <code>QUESTO DATABASE</code> se è quello aperto, <code>DATABASE DEL PROGETTO</code> se nella casella
+PROGETTO hai scelto un altro progetto (in quel caso è il suo <code>PATH_DB</code> del registro).</li>
+<li><b>I backend</b>: per ogni tabella collegata del database del progetto si legge il database di origine
+(<code>;DATABASE=...</code> del collegamento). Ogni database compare una sola volta, con il numero di tabelle che fornisce.
+Per un altro progetto il database viene aperto in sola lettura solo per leggere i collegamenti.</li>
+<li><b>Il registro TB12</b>: il backend che contiene le tabelle del registro dei servizi è indicato come <code>REGISTRO TB12</code>.</li>
+<li><b>Gli altri database della cartella</b> (<code>*.mdb</code>, <code>*.accdb</code> nella stessa cartella del database del progetto):
+<code>ALTRO DB NELLA CARTELLA</code>. Qui si trovano di solito il frontend o il backend "gemello".</li>
+</ol>
+<p>Collegamenti ODBC o ad altri formati non vengono elencati.</p>
+<h2>Le colonne</h2>
+<table><tr><th>Colonna</th><th>Significato</th></tr>
+<tr><td>Ruolo</td><td><code>QUESTO DATABASE</code>, <code>DATABASE DEL PROGETTO</code>, <code>BACKEND (n tab.)</code>, <code>REGISTRO TB12 (n tab.)</code>, <code>ALTRO DB NELLA CARTELLA</code></td></tr>
+<tr><td>Nome</td><td>nome del file</td></tr>
+<tr><td>Stato</td><td><code>chiuso</code>; <code>aperto</code> = esiste il file di blocco <code>.ldb</code>/<code>.laccdb</code> (qualcuno lo sta usando); <code>MANCA</code> = il file non esiste più (collegamento da rifare)</td></tr>
+</table>
+<h2>Frontend e backend: quale aprire</h2>
+<ul>
+<li><b>Frontend</b> = il database con form, query e codice, che <i>collega</i> le tabelle. È di solito <code>QUESTO DATABASE</code>
+oppure un <code>GE_...</code> nella cartella.</li>
+<li><b>Backend</b> = il database che <i>contiene</i> fisicamente le tabelle. Si apre per modificarne la struttura o per lavorare
+direttamente sui dati.</li>
+</ul>
+<p>Esempio in <code>MSys_TB99_LINK</code>: le tabelle <code>MSys_DF01_...</code> arrivano da <code>MSys_DF01.mdb</code> (BACKEND), le tabelle del
+registro da <code>Msys_TB12_FILES.mdb</code> (REGISTRO TB12).</p>
+<h2>Pulsanti</h2>
+<table><tr><th>Pulsante</th><th>Cosa fa</th></tr>
+<tr><td><b>APRI DATABASE</b> (o doppio clic)</td><td>apre il database selezionato in una <b>nuova finestra di Access</b></td></tr>
+<tr><td><b>VAI ALLA SUA CARTELLA</b></td><td>mostra a destra la cartella del database selezionato (per vedere backup, Logs, file vicini)</td></tr>
+<tr><td><b>?</b></td><td>questa pagina</td></tr>
+</table>
+<h2>Conferme prima dell'apertura</h2>
+<ul>
+<li>Database <b>in cui stai lavorando</b>: chiede se aprirne una seconda copia (di solito non serve).</li>
+<li>Database <b>già aperto</b> (file di blocco presente): chiede conferma; aprire due volte un backend va bene
+in sola consultazione, ma evitare di modificarne la struttura mentre altri lo usano.</li>
+<li>Database <b>che manca</b>: avvisa e non fa nulla.</li>
+</ul>
+<p>Il database si apre con il programma associato ai file <code>.mdb</code>/<code>.accdb</code> (Access), quindi con le sue opzioni di avvio.</p>
+</main>
+<footer>Guida della sottomaschera APRI CARTELLE E FILE - versione 2.0 del 22/11/2026 (riscritta sulla classe MSys_TB12_Cls02_FILE) - generata il 22/11/2026 da Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_02_DATABASE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

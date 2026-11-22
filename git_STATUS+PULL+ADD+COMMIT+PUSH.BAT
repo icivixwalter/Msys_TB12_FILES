@@ -8,7 +8,8 @@ REM               invia tutto su GitHub) scrivendo un LOG passo passo.
 REM  REPOSITORY: la cartella di questo bat
 REM              (c:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS\Msys_TB12_FILES\)
 REM              il bat si posiziona da solo: basta il doppio clic.
-REM  LOG       : git_LOG.txt  (aggiunto in coda ad ogni esecuzione,
+REM  LOG       : git_LOG.txt  (scritto in %TEMP% durante il lavoro e
+REM              aggiunto in coda a git_LOG.txt alla fine,
 REM              resta solo sul PC: e' escluso da git)
 REM ====================================================================
 REM
@@ -31,6 +32,7 @@ REM  PASSO 0b - PROTEZIONE .gitignore     comando: git rm --cached .gitignore
 REM            - scrive in .git\info\exclude (regole SOLO locali, mai su
 REM              GitHub, salvate negli zip insieme a .git) le righe:
 REM                .gitignore  git_LOG.txt  AA_BACKUP_GITHUB/  AA_SALVATAGGI/
+REM            - se git_LOG.txt e' ancora seguito da git lo toglie da git
 REM            - se .gitignore manca lo ricrea dal modello (:crea_gitignore)
 REM            - se .gitignore e' ancora seguito da git lo toglie da git:
 REM              il FILE resta sul PC, su GitHub viene cancellato col
@@ -118,13 +120,20 @@ if /i not "%~1"=="__COPIA_TEMP__" (
 )
 set "PROGETTO=%~2"
 
-set "LOG=%PROGETTO%git_LOG.txt"
 set "TMPOUT=%TEMP%\git_bat_output.tmp"
 set "ESITO=OK"
 
 cd /d "%PROGETTO%"
 for %%I in ("%CD%") do set "NOME_CARTELLA=%%~nxI"
 set "GI_BAK=%TEMP%\gitignore_%NOME_CARTELLA%.bak"
+
+REM LOG: durante l'esecuzione si scrive in %TEMP% (cosi' git_LOG.txt nella
+REM cartella non cambia mentre git lavora e il PULL non viene rifiutato);
+REM alla fine il log della sessione viene aggiunto in coda a git_LOG.txt
+set "LOG_FINALE=%PROGETTO%git_LOG.txt"
+set "LOG=%TEMP%\git_LOG_%NOME_CARTELLA%_in_corso.txt"
+set "LOG_BAK=%TEMP%\git_LOG_%NOME_CARTELLA%.bak"
+if exist "%LOG%" del "%LOG%" >nul 2>&1
 
 REM data nel formato AAAA_MM_GG_Hhh_Mmm_Sss (senza WMIC)
 set "today="
@@ -194,8 +203,13 @@ goto :stato_finale
 :pull_normale
 REM il pull puo' cancellare .gitignore (se su GitHub e' stato tolto): copia prima, ripristino dopo
 copy /y ".gitignore" "%GI_BAK%" >nul 2>&1
+REM git_LOG.txt messo da parte: se sull'altro PC e' ancora seguito da git
+REM il pull lo riscriverebbe (errore "untracked file would be overwritten")
+if exist "git_LOG.txt" move /y "git_LOG.txt" "%LOG_BAK%" >nul
 call :esegui "3) PULL da GitHub" git pull --no-edit
 set "RC_PULL=%errorlevel%"
+if not "%RC_PULL%"=="0" call :risolvi_conflitto_log
+call :ripristina_log
 call :ripristina_gitignore
 if not "%RC_PULL%"=="0" goto :errore
 call :esegui "4) PUSH su GitHub" git push || goto :errore
@@ -208,6 +222,7 @@ call :scrivi "################################################################"
 call :scrivi "### ESITO FINALE: TUTTO OK - repository allineato con GitHub"
 call :scrivi "### FINE  %date%  %time:~0,8%"
 call :scrivi "################################################################"
+call :chiudi_log
 echo.
 echo Log salvato in: %LOG%
 pause
@@ -220,6 +235,7 @@ call :scrivi "### ESITO FINALE: *** ERRORE *** operazione interrotta"
 call :scrivi "### Leggere sopra il comando con ESITO: ERRORE"
 call :scrivi "### FINE  %date%  %time:~0,8%"
 call :scrivi "################################################################"
+call :chiudi_log
 echo.
 echo Log salvato in: %LOG%  (si apre ora nel Blocco note)
 start "" notepad "%LOG%"
@@ -265,6 +281,11 @@ git ls-files --error-unmatch .gitignore >nul 2>&1
 if errorlevel 1 goto :gi_non_seguito
 call :esegui "0b) tolgo .gitignore da git - il FILE resta sul PC" git rm --cached -q .gitignore || exit /b 1
 :gi_non_seguito
+REM git_LOG.txt: la regola nel .gitignore NON basta se git lo segue gia'
+git ls-files --error-unmatch git_LOG.txt >nul 2>&1
+if errorlevel 1 goto :log_non_seguito
+call :esegui "0b) tolgo git_LOG.txt da git - il FILE resta sul PC" git rm --cached -q git_LOG.txt || exit /b 1
+:log_non_seguito
 git check-ignore -q .gitignore
 if errorlevel 1 (call :scrivi "*** ERRORE: .gitignore NON risulta escluso da git" & exit /b 1)
 call :scrivi "    .gitignore escluso da git: OK"
@@ -293,6 +314,45 @@ exit /b 0
 :gi_dalla_copia
 copy /y "%GI_BAK%" ".gitignore" >nul
 call :scrivi "    .gitignore cancellato dal pull: rimesso dalla copia in %TEMP%"
+exit /b 0
+
+REM ------------------------------------------------------------
+REM  :risolvi_conflitto_log  -> dopo un PULL fallito: se git_LOG.txt e' in
+REM  conflitto (qui tolto da git, sull'altro PC ancora modificato) lo toglie
+REM  da git; se non restano altri conflitti chiude l'unione con il commit
+REM ------------------------------------------------------------
+:risolvi_conflitto_log
+git rev-parse -q --verify MERGE_HEAD >nul 2>&1
+if errorlevel 1 exit /b 0
+set "CONFL_LOG="
+for /f %%X in ('git ls-files -u -- git_LOG.txt') do set "CONFL_LOG=1"
+if not defined CONFL_LOG goto :conflitti_rimasti
+call :esegui "3b) conflitto su git_LOG.txt: lo tolgo da git" git rm --cached -q git_LOG.txt
+if exist "git_LOG.txt" del "git_LOG.txt" >nul 2>&1
+:conflitti_rimasti
+set "ALTRI_CONFLITTI="
+for /f "delims=" %%F in ('git diff --name-only --diff-filter^=U') do set "ALTRI_CONFLITTI=1" & call :scrivi "    *** CONFLITTO da risolvere a mano: %%F"
+if defined ALTRI_CONFLITTI exit /b 0
+call :esegui "3c) chiusura dell'unione (commit di merge)" git commit --no-edit
+if not errorlevel 1 set "RC_PULL=0"
+exit /b 0
+
+REM ------------------------------------------------------------
+REM  :ripristina_log  -> rimette git_LOG.txt messo da parte prima del PULL
+REM ------------------------------------------------------------
+:ripristina_log
+if not exist "%LOG_BAK%" exit /b 0
+move /y "%LOG_BAK%" "git_LOG.txt" >nul
+exit /b 0
+
+REM ------------------------------------------------------------
+REM  :chiudi_log  -> aggiunge il log della sessione in coda a git_LOG.txt
+REM ------------------------------------------------------------
+:chiudi_log
+if not exist "%LOG%" exit /b 0
+type "%LOG%" >> "%LOG_FINALE%"
+del "%LOG%" >nul 2>&1
+set "LOG=%LOG_FINALE%"
 exit /b 0
 
 REM ------------------------------------------------------------

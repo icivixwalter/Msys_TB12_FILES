@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da Msys_TB12_FILES_FrmS03_OGGETTI_HELP_00_INDICE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Pagina OGGETTI DA DISTRIBUIRE - il pacchetto per i microprogetti - Guida della pagina OGGETTI DA DISTRIBUIRE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della pagina OGGETTI DA DISTRIBUIRE</h1><p>Sottomaschera <b>Msys_TB12_FILES_FrmS03_OGGETTI</b> - pagina 3 della form unica in Msys_TB12_FILES</p></header>
+<nav><a href="Msys_TB12_FILES_FrmS03_OGGETTI_HELP_00_INDICE.html" class="qui">Indice</a></nav>
+<main>
+<h1 class="pagina">Pagina OGGETTI DA DISTRIBUIRE - il pacchetto per i microprogetti</h1>
+<div class="box"><p><b>A cosa serve.</b> È l'elenco di <b>cosa viene installato in un microprogetto</b> quando si preme <b>DISTRIBUISCI</b>
+nella pagina PROGETTI: gli oggetti da copiare da TB12 e le tabelle da collegare a TB12.
+Aggiungendo una riga, il nuovo oggetto arriva in tutti i progetti alla prossima distribuzione.</p></div>
+<p>Tabella: <code>Msys_TB12_FILES_OGGETTI</code> (fisica in TB12).</p>
+<h2>I campi</h2>
+<table><tr><th>Campo</th><th>Cosa contiene</th><th>Esempio</th></tr>
+<tr><td><code>ORDINE</code></td><td>ordine di esecuzione</td><td><code>1</code></td></tr>
+<tr><td><code>TIPO</code></td><td>cosa fare con l'oggetto (vedi sotto)</td><td><code>MODULI</code></td></tr>
+<tr><td><code>NOME</code></td><td>nome dell'oggetto <b>nel database TB12</b> (deve esistere qui)</td><td><code>MSys_TB12_Cls01_LOG</code></td></tr>
+<tr><td><code>DESCRIZIONE</code></td><td>a cosa serve</td><td><code>classe log</code></td></tr>
+<tr><td><code>ATTIVO</code></td><td>togliendo la spunta l'oggetto non viene più distribuito</td><td>☑</td></tr>
+<tr><td><code>NOTE</code></td><td>annotazioni libere</td><td></td></tr>
+</table>
+<p><code>TIPO</code> + <code>NOME</code> è unico.</p>
+<h2>I tipi</h2>
+<table><tr><th>TIPO</th><th>Azione di DISTRIBUISCI</th></tr>
+<tr><td><code>MODULI</code></td><td>copia il modulo o la classe (sostituisce quello con lo stesso nome)</td></tr>
+<tr><td><code>FORMS</code></td><td>copia la form</td></tr>
+<tr><td><code>QUERY</code>, <code>REPORTS</code>, <code>MACRO</code></td><td>copia l'oggetto</td></tr>
+<tr><td><code>COLLEGA</code></td><td>crea nel microprogetto il <b>collegamento</b> alla tabella di TB12 (i dati restano in TB12)</td></tr>
+</table>
+<h2>Il pacchetto attuale</h2>
+<table><tr><th>Ordine</th><th>Tipo</th><th>Nome</th><th>Perché serve</th></tr>
+<tr><td>1-4</td><td>MODULI</td><td><code>MSys_TB12_Cls01_LOG</code> ... <code>MSys_TB12_Cls04_OGGETTI</code></td><td>le 4 classi comuni</td></tr>
+<tr><td>5</td><td>MODULI</td><td><code>MSys_TB12_Mdl03_SERVIZI</code></td><td>il motore che imposta la form dal registro</td></tr>
+<tr><td>6</td><td>FORMS</td><td><code>Msys_TB12_FILES_FrmM01_GESTIONI</code></td><td>la form unica dei servizi</td></tr>
+<tr><td>6</td><td>FORMS</td><td><code>Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE</code></td><td>pagina APRI CARTELLE E FILE: cartelle, file, frontend e backend del progetto ospite</td></tr>
+<tr><td>7-9</td><td>COLLEGA</td><td><code>Msys_TB12_FILES_PROGETTI</code>, <code>Msys_TB12_FILES</code>, <code>Msys_TB12_FILES_OGGETTI</code></td><td>il registro letto dalla form</td></tr>
+</table>
+<p><b>Non togliere</b> le righe 5, 6, 7 e 8: senza il motore, la form o le due tabelle del registro, la form unica nel
+microprogetto non funziona. Il modulo help <code>MSys_TB12_Mdl02_HELP</code> non serve: il motore ha le sue funzioni di help.</p>
+<h2>Attenzione</h2>
+<ul>
+<li>Gli oggetti copiati <b>sostituiscono</b> quelli con lo stesso nome nel microprogetto: non modificare le classi nei
+microprogetti, ma solo qui in TB12, poi DISTRIBUISCI.</li>
+<li>Un oggetto aggiunto qui deve compilare anche negli altri database: se usa altri moduli, vanno aggiunti anch'essi.</li>
+</ul>
+</main>
+<footer>Guida della pagina OGGETTI DA DISTRIBUIRE - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da Msys_TB12_FILES_FrmS03_OGGETTI_HELP_00_INDICE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

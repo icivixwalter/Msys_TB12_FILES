@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_01_NAVIGAZIONE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>APRI CARTELLE E FILE - navigazione - Guida della sottomaschera APRI CARTELLE E FILE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della sottomaschera APRI CARTELLE E FILE</h1><p>Sottomaschera <b>Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE</b> - si distribuisce a tutti i progetti MSys</p></header>
+<nav><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_00_INDICE.html">Guida generale</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_01_NAVIGAZIONE.html" class="qui">Navigazione</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_02_DATABASE.html">Database</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_03_PULSANTI.html">Pulsanti</a></nav>
+<main>
+<h1 class="pagina">APRI CARTELLE E FILE - navigazione</h1>
+<div class="box"><p><b>In breve.</b> La parte destra è un piccolo Esplora file limitato a ciò che serve: si parte dalla cartella del
+progetto, si entra nelle cartelle con un doppio clic, si apre un file con un doppio clic.</p></div>
+<h2>Le cartelle del progetto</h2>
+<p>La form ricava le cartelle dal database del progetto, seguendo la struttura MSys:</p>
+<pre><code>&lt;progetto&gt;\                 PROGETTO   (es. C:\CASA\...\MSYS\MSys_TB99_LINK)
+   MDB\                     MDB        cartella del database
+      Logs\                 LOGS       log delle classi
+   OBJECT\                  OBJECT     sorgenti in testo (FORMS, MODULES, ...)
+      HTML\                 HELP HTML  help del progetto</code></pre>
+<p>Se il database non è in una cartella che si chiama <code>MDB</code>, la cartella del progetto è quella del database.</p>
+<table><tr><th>Pulsante</th><th>Va a</th></tr>
+<tr><td><b>PROGETTO</b></td><td>cartella principale del progetto (è quella mostrata all'apertura)</td></tr>
+<tr><td><b>MDB</b></td><td>cartella del database del progetto</td></tr>
+<tr><td><b>OBJECT</b></td><td><code>&lt;progetto&gt;\OBJECT</code></td></tr>
+<tr><td><b>HELP HTML</b></td><td><code>&lt;progetto&gt;\OBJECT\HTML</code></td></tr>
+<tr><td><b>LOGS</b></td><td><code>&lt;cartella del database&gt;\Logs</code></td></tr>
+</table>
+<p>Se una cartella non esiste, la riga di stato lo dice e l'elenco resta com'era.</p>
+<h2>La cartella mostrata</h2>
+<ul>
+<li>La casella in alto contiene il percorso della cartella mostrata. <b>Si può scrivere un percorso</b> (anche di un
+altro disco) e premere <b>Invio</b>.</li>
+<li><b>SU</b> sale alla cartella superiore (fino alla radice del disco).</li>
+<li><b>SFOGLIA...</b> apre la finestra di Windows per scegliere una cartella.</li>
+<li><b>ESPLORA</b> apre la cartella mostrata in Esplora file di Windows.</li>
+</ul>
+<h2>L'elenco</h2>
+<table><tr><th>Colonna</th><th>Contenuto</th></tr>
+<tr><td>Tipo</td><td><code>[cartella]</code> oppure l'estensione del file (MDB, PDF, TXT, HTML ...)</td></tr>
+<tr><td>Nome</td><td>nome della cartella o del file</td></tr>
+<tr><td>Dimensione e data</td><td>dimensione del file e data dell'ultima modifica</td></tr>
+</table>
+<p>Prima le sottocartelle, poi i file. La riga di stato riporta quante cartelle e quanti file ci sono.</p>
+<ul>
+<li><b>Clic</b>: seleziona (il percorso va in <b>Selezionato</b>).</li>
+<li><b>Doppio clic su una cartella</b>: entra.</li>
+<li><b>Doppio clic su un file</b>: lo apre con il programma associato; i database (<code>.mdb</code>, <code>.accdb</code>, <code>.mde</code>, <code>.accde</code>)
+si aprono in una nuova finestra di Access, con le stesse conferme della parte DATABASE.</li>
+</ul>
+<h2>Il filtro</h2>
+<p>La casella <b>Filtro file</b> limita i <b>file</b> mostrati (le cartelle si vedono sempre). Si conferma con <b>Invio</b>.</p>
+<table><tr><th>Filtro</th><th>Mostra</th></tr>
+<tr><td><code>*</code></td><td>tutti i file (predefinito)</td></tr>
+<tr><td><code>*.mdb</code></td><td>solo i database mdb</td></tr>
+<tr><td><code>*.pdf</code></td><td>solo i PDF</td></tr>
+<tr><td><code>*TB99*</code></td><td>i file che contengono TB99 nel nome</td></tr>
+<tr><td><code>MSys_DF0?.mdb</code></td><td>MSys_DF01.mdb ... MSys_DF09.mdb (<code>?</code> = un carattere)</td></tr>
+</table>
+<p>Maiuscole e minuscole sono indifferenti.</p>
+<h2>Azioni sull'elemento selezionato</h2>
+<table><tr><th>Pulsante</th><th>Cosa fa</th></tr>
+<tr><td><b>APRI</b></td><td>cartella = Esplora file; database = nuova finestra di Access; altri file = programma associato</td></tr>
+<tr><td><b>SCEGLI E APRI FILE...</b></td><td>finestra di Windows che parte dalla cartella mostrata; il file scelto viene aperto e l'elenco si sposta nella sua cartella</td></tr>
+<tr><td><b>PROPRIETA'</b></td><td>file: percorso, dimensione, date, attributi, lunghezza del percorso. Cartella: numero di sottocartelle e file, data, attributi</td></tr>
+<tr><td><b>COPIA PERCORSO</b></td><td>copia negli appunti il percorso in <b>Selezionato</b> (poi Ctrl+V dove serve)</td></tr>
+<tr><td><b>AGGIORNA</b></td><td>rilegge l'elenco e i database (dopo aver creato o cancellato file)</td></tr>
+</table>
+</main>
+<footer>Guida della sottomaschera APRI CARTELLE E FILE - versione 2.0 del 22/11/2026 (riscritta sulla classe MSys_TB12_Cls02_FILE) - generata il 22/11/2026 da Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_01_NAVIGAZIONE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

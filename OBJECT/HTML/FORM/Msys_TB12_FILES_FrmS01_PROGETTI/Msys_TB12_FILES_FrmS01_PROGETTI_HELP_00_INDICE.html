@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da Msys_TB12_FILES_FrmS01_PROGETTI_HELP_00_INDICE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Pagina PROGETTI - i microprogetti del registro - Guida della pagina PROGETTI</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della pagina PROGETTI</h1><p>Sottomaschera <b>Msys_TB12_FILES_FrmS01_PROGETTI</b> - pagina 1 della form unica in Msys_TB12_FILES</p></header>
+<nav><a href="Msys_TB12_FILES_FrmS01_PROGETTI_HELP_00_INDICE.html" class="qui">Indice</a></nav>
+<main>
+<h1 class="pagina">Pagina PROGETTI - i microprogetti del registro</h1>
+<div class="box"><p><b>A cosa serve.</b> È l'elenco dei microprogetti che usano la form unica dei servizi. Ogni riga dice
+<b>come si chiama il progetto</b>, <b>dove si trova il suo database</b> e <b>che titolo</b> ha la form in quel progetto.
+Da qui, con il pulsante <b>DISTRIBUISCI</b>, si installano in un microprogetto le classi, il modulo e la form.</p></div>
+<p>Tabella: <code>Msys_TB12_FILES_PROGETTI</code> (fisica in TB12, collegata in ogni microprogetto).</p>
+<h2>I campi</h2>
+<table><tr><th>Campo</th><th>Cosa contiene</th><th>Esempio</th></tr>
+<tr><td><code>PROGETTO</code></td><td>nome del file del database <b>senza estensione</b>. Deve coincidere esattamente: è così che la form riconosce in quale progetto si trova. Unico.</td><td><code>MSys_TB99_LINK</code></td></tr>
+<tr><td><code>TITOLO_FORM</code></td><td>titolo mostrato nella barra e nell'intestazione della form in quel progetto</td><td><code>SERVIZI TB99 LINK</code></td></tr>
+<tr><td><code>PATH_DB</code></td><td>percorso completo del database: serve a DISTRIBUISCI</td><td><code>C:\CASA\...\MSys_TB99_LINK\MDB\MSys_TB99_LINK.mdb</code></td></tr>
+<tr><td><code>PAGINA_INIZIALE</code></td><td>numero della pagina (<code>ORDINE</code>) aperta all'avvio; se non è attiva si apre la prima attiva</td><td><code>1</code></td></tr>
+<tr><td><code>ATTIVO</code></td><td>casella: progetto in uso</td><td>☑</td></tr>
+<tr><td><code>DESCRIZIONE</code></td><td>a cosa serve il microprogetto</td><td><code>catalogo delle tabelle collegate</code></td></tr>
+</table>
+<p>Nella tabella ci sono anche <code>DATA_INS</code>, <code>DATA_MOD</code> e <code>NOTE</code>.</p>
+<h2>Il pulsante DISTRIBUISCI</h2>
+<p>Su ogni riga. Esegue <code>SERVIZI_Distribuisci_pf</code> verso il database scritto in <code>PATH_DB</code>:</p>
+<ol>
+<li><b>copia</b> (sostituendo quelli con lo stesso nome) tutti gli oggetti attivi della pagina <b>OGGETTI DA DISTRIBUIRE</b>:
+le 4 classi <code>MSys_TB12_Cls01..04</code>, il modulo <code>MSys_TB12_Mdl03_SERVIZI</code>, la form <code>Msys_TB12_FILES_FrmM01_GESTIONI</code>;</li>
+<li><b>collega</b> al database TB12 le tabelle del registro (righe di tipo <code>COLLEGA</code>);</li>
+<li><b>aggiorna</b> <code>PATH_DB</code> del progetto nel registro.</li>
+</ol>
+<p>Alla fine mostra il riepilogo: una riga <code>OK</code> o <code>ERRORE</code> per ogni oggetto.</p>
+<p><b>Attenzione</b></p>
+<ul>
+<li>Il database di destinazione deve essere <b>chiuso</b> (se è aperto compare un avviso e la copia può non riuscire).</li>
+<li>La copia <b>sostituisce</b> gli oggetti con lo stesso nome: le modifiche alle classi si fanno solo in TB12.</li>
+<li>Sulla riga del progetto base (<code>Msys_TB12_FILES</code>) il pulsante non fa nulla: TB12 ha già tutto.</li>
+</ul>
+<h2>Quando si usa</h2>
+<ul>
+<li><b>Nuovo microprogetto</b>: si aggiunge la riga (bastano <code>PROGETTO</code>, <code>TITOLO_FORM</code>, <code>PATH_DB</code>), poi DISTRIBUISCI,
+poi si registrano le sue pagine nella pagina <b>SERVIZI (PAGINE)</b>.</li>
+<li><b>Classi o form migliorate in TB12</b>: DISTRIBUISCI su ogni progetto per aggiornarli.</li>
+<li><b>Database spostato</b>: si corregge <code>PATH_DB</code> (oppure si rifà DISTRIBUISCI).</li>
+</ul>
+<p>Se un database apre la form senza essere registrato, la riga viene aggiunta da sola con <code>PATH_DB</code> già compilato.</p>
+</main>
+<footer>Guida della pagina PROGETTI - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da Msys_TB12_FILES_FrmS01_PROGETTI_HELP_00_INDICE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

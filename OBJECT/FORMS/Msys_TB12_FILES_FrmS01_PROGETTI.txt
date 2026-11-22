@@ -1,0 +1,319 @@
+Version =19
+VersionRequired =19
+Checksum =234827621
+Begin Form
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =19000
+    DatasheetFontHeight =11
+    ItemSuffix =13
+    Top =480
+    Right =2568
+    Bottom =2736
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0x900735f695a1e640
+    End
+    GUID = Begin
+        0x8c9fcec309efc14f8dc92f198b64441f
+    End
+    NameMap = Begin
+        0x0acc0e550000000087ee7d8eff496745894c676815ffa2c50000000000bd34f6 ,
+        0x95a1e64000000000000000004d007300790073005f0054004200310032005f00 ,
+        0x460049004c00450053005f00500052004f004700450054005400490000000000 ,
+        0x0000269d6ebcb0bf0543b32f33675dbd00ef0700000087ee7d8eff496745894c ,
+        0x676815ffa2c5500052004f0047004500540054004f000000000000005fa28667 ,
+        0x954bf2428cb7c20f07ab35fb0700000087ee7d8eff496745894c676815ffa2c5 ,
+        0x5400490054004f004c004f005f0046004f0052004d00000000000000fd04a35f ,
+        0xf5dd794d92d8f814f65044d30700000087ee7d8eff496745894c676815ffa2c5 ,
+        0x50004100540048005f0044004200000000000000446eb3d8ad19dc428be0b06b ,
+        0xf99414400700000087ee7d8eff496745894c676815ffa2c55000410047004900 ,
+        0x4e0041005f0049004e0049005a00490041004c0045000000000000002aad88ee ,
+        0xc5627a4c92cd0bf51c454bc40700000087ee7d8eff496745894c676815ffa2c5 ,
+        0x410054005400490056004f00000000000000a9a3e3afe9f313439d8520b00885 ,
+        0xdb910700000087ee7d8eff496745894c676815ffa2c544004500530043005200 ,
+        0x49005a0049004f004e0045000000000000000000000000000000000000000000 ,
+        0x00000c000000050000000000000000000000000000000000
+    End
+    RecordSource ="SELECT * FROM Msys_TB12_FILES_PROGETTI ORDER BY PROGETTO; "
+    Caption ="Msys_TB12_FILES_FrmS01_PROGETTI"
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            TextFontFamily =0
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin CheckBox
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderColor =13750737
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin FormHeader
+            Height =420
+            BackColor =15783096
+            Name ="IntestazioneMaschera"
+            GUID = Begin
+                0x8086de1dcc5a794f92c31a96ee164bfe
+            End
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =60
+                    Top =60
+                    Width =2800
+                    Height =300
+                    FontWeight =700
+                    Name ="LBL_PROGETTO"
+                    Caption ="PROGETTO"
+                    GUID = Begin
+                        0xfc3918e0c8827244b39a9157f438412e
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =2900
+                    Top =60
+                    Width =3200
+                    Height =300
+                    FontWeight =700
+                    Name ="LBL_TITOLO_FORM"
+                    Caption ="TITOLO_FORM"
+                    GUID = Begin
+                        0x48436e8ae0c04c4cba5cac812191bece
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =6140
+                    Top =60
+                    Width =6300
+                    Height =300
+                    FontWeight =700
+                    Name ="LBL_PATH_DB"
+                    Caption ="PATH_DB"
+                    GUID = Begin
+                        0xc6c408ab52202448a3d8e9e65c084eed
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =12480
+                    Top =60
+                    Width =1000
+                    Height =300
+                    FontWeight =700
+                    Name ="LBL_PAGINA_INIZIALE"
+                    Caption ="PAGINA_INIZIALE"
+                    GUID = Begin
+                        0xeab4e1d9a0792549a22650f7edc35730
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =13520
+                    Top =60
+                    Width =700
+                    Height =300
+                    FontWeight =700
+                    Name ="LBL_ATTIVO"
+                    Caption ="ATTIVO"
+                    GUID = Begin
+                        0xa507e8fc00d2094ba5f4da42f9f2fcfc
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =14260
+                    Top =60
+                    Width =3000
+                    Height =300
+                    FontWeight =700
+                    Name ="LBL_DESCRIZIONE"
+                    Caption ="DESCRIZIONE"
+                    GUID = Begin
+                        0xee5711912689184db785dcc7b7a06490
+                    End
+                End
+            End
+        End
+        Begin Section
+            Height =400
+            Name ="Corpo"
+            GUID = Begin
+                0x1b0fa8ab5718c148bf2aee786d0cee7e
+            End
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =60
+                    Top =40
+                    Width =2800
+                    Height =300
+                    Name ="PROGETTO"
+                    ControlSource ="PROGETTO"
+                    StatusBarText ="nome del database senza estensione (es. MSys_TB99_LINK)"
+                    GUID = Begin
+                        0xe1b679e97277b74098c42088f9c91fef
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2900
+                    Top =40
+                    Width =3200
+                    Height =300
+                    TabIndex =1
+                    Name ="TITOLO_FORM"
+                    ControlSource ="TITOLO_FORM"
+                    StatusBarText ="titolo della form unica in quel progetto"
+                    GUID = Begin
+                        0x6cfcc39fc58bfc4eb474fa3ea906c760
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =6140
+                    Top =40
+                    Width =6300
+                    Height =300
+                    TabIndex =2
+                    Name ="PATH_DB"
+                    ControlSource ="PATH_DB"
+                    StatusBarText ="percorso completo del database del progetto (usato da DISTRIBUISCI)"
+                    GUID = Begin
+                        0x1296b774021a4b42b17aa5efcd3e8912
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =12480
+                    Top =40
+                    Width =1000
+                    Height =300
+                    TabIndex =3
+                    Name ="PAGINA_INIZIALE"
+                    ControlSource ="PAGINA_INIZIALE"
+                    StatusBarText ="pagina (ORDINE) mostrata all apertura"
+                    GUID = Begin
+                        0x0b19b7a6d54d484aba14bf189a063d75
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =13520
+                    Top =40
+                    Width =700
+                    Height =300
+                    TabIndex =4
+                    Name ="ATTIVO"
+                    ControlSource ="ATTIVO"
+                    StatusBarText ="No = escluso"
+                    GUID = Begin
+                        0x2c81addc5f8fd94fb6e429b30987fb17
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =14260
+                    Top =40
+                    Width =3000
+                    Height =300
+                    TabIndex =5
+                    Name ="DESCRIZIONE"
+                    ControlSource ="DESCRIZIONE"
+                    StatusBarText ="descrizione (nelle pagine: suggerimento)"
+                    GUID = Begin
+                        0x4d059a69bb68144a8f616c3994e1aca2
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =17300
+                    Top =20
+                    Width =1700
+                    Height =340
+                    TabIndex =6
+                    Name ="Cmd_DISTRIBUISCI"
+                    Caption ="DISTRIBUISCI"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Copia classi, modulo e form nel database PATH_DB e collega le tabelle del regist"
+                        "ro"
+                    GUID = Begin
+                        0x9043694cd6784341bd1a24ae1c0c77af
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            Name ="PièDiPaginaMaschera"
+            GUID = Begin
+                0x2973bd2c6b41a04183c20830f2901bd1
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+'==================================================================================================
+' Msys_TB12_FILES_FrmS01_PROGETTI  -  microprogetti del registro dei servizi (tabella Msys_TB12_FILES_PROGETTI)
+'   Cmd_DISTRIBUISCI = nel database PATH_DB cancella ogni oggetto TB12 (Msys_TB12*), ricopia TUTTI gli oggetti
+'                      TB12 e ricollega le tabelle TB12 (SERVIZI_Distribuisci_pf, casi speciali in Msys_TB12_FILES_OGGETTI)
+'==================================================================================================
+Private Sub Cmd_DISTRIBUISCI_Click()
+    Dim s As String
+    If Me.NewRecord Then Exit Sub
+    If Me.Dirty Then Me.Dirty = False
+    If Len(Nz(Me!PATH_DB, "")) = 0 Then MsgBox "Indicare PATH_DB (percorso completo del database).", vbExclamation, Me.Name: Exit Sub
+    If Me!PROGETTO = SERVIZI_Progetto_pf() Then MsgBox "Questo e' il progetto base: non serve distribuire.", vbInformation, Me.Name: Exit Sub
+    If MsgBox("Distribuire in:" & vbCrLf & Me!PATH_DB & vbCrLf & vbCrLf & _
+              "1) nella destinazione si CANCELLA ogni oggetto TB12 (Msys_TB12*) e i suoi collegamenti" & vbCrLf & _
+              "2) si ricopiano TUTTI gli oggetti TB12 (form, moduli, classi)" & vbCrLf & _
+              "3) si ricollegano le tabelle TB12" & vbCrLf & _
+              "Prima viene fatta una copia di sicurezza del database." & vbCrLf & _
+              "Il database di destinazione deve essere CHIUSO." & vbCrLf & vbCrLf & "Procedere?", _
+              vbQuestion + vbYesNo, Me.Name) = vbNo Then Exit Sub
+    DoCmd.Hourglass True
+    s = SERVIZI_Distribuisci_pf(Me!PATH_DB, Me!PROGETTO, Nz(Me!TITOLO_FORM, ""))
+    DoCmd.Hourglass False
+    MsgBox s, IIf(Left$(s, 24) = "DISTRIBUZIONE COMPLETATA", vbInformation, vbExclamation), Me.Name
+End Sub

@@ -1,0 +1,253 @@
+Version =19
+VersionRequired =19
+Checksum =234827587
+Begin Form
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =13660
+    DatasheetFontHeight =11
+    ItemSuffix =12
+    DatasheetGridlinesColor =15062992
+    GUID = Begin
+        0x90732c42934dbc43a069c88342443a08
+    End
+    NameMap = Begin
+        0x0acc0e5500000000e3a16cb589d54644b8d7835e3009621300000000964445f6 ,
+        0x95a1e64000000000000000004d007300790073005f0054004200310032005f00 ,
+        0x460049004c00450053005f004f00470047004500540054004900000000000000 ,
+        0xc770a6dcae8fcf438186ddef93261b2007000000e3a16cb589d54644b8d7835e ,
+        0x300962134f005200440049004e004500000000000000c90cb48aaeeda543b282 ,
+        0x0a78a476760707000000e3a16cb589d54644b8d7835e30096213490044000000 ,
+        0x00000000cca9d003c101ec4a830667223ec08eae07000000e3a16cb589d54644 ,
+        0xb8d7835e300962135400490050004f000000000000006a0e2445c5df3a4c86d1 ,
+        0x35d97ccffdc207000000e3a16cb589d54644b8d7835e300962134e004f004d00 ,
+        0x450000000000000031f56e26aa39874f85258e7ffa50671907000000e3a16cb5 ,
+        0x89d54644b8d7835e300962134400450053004300520049005a0049004f004e00 ,
+        0x4500000000000000ea1ed6a3c72c0f45982b9bc84283901407000000e3a16cb5 ,
+        0x89d54644b8d7835e30096213410054005400490056004f00000000000000735c ,
+        0x90c2bc475249b0e30049295457c507000000e3a16cb589d54644b8d7835e3009 ,
+        0x62134e004f005400450000000000000000000000000000000000000000000000 ,
+        0x0c000000050000000000000000000000000000000000
+    End
+    RecordSource ="SELECT * FROM Msys_TB12_FILES_OGGETTI ORDER BY ORDINE, ID; "
+    Caption ="Msys_TB12_FILES_FrmS03_OGGETTI"
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CheckBox
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderColor =13750737
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =400
+            Name ="Corpo"
+            GUID = Begin
+                0x4686af9478785a4f9ce52f0206840515
+            End
+            Begin
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =60
+                    Top =40
+                    Width =800
+                    Height =300
+                    ColumnWidth =800
+                    Name ="ORDINE"
+                    ControlSource ="ORDINE"
+                    StatusBarText ="numero della pagina 1..12 (Pag_01..Pag_12)"
+                    GUID = Begin
+                        0x04968b3913eb164ca20f05d809ac8c6b
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =60
+                            Top =40
+                            Width =800
+                            Height =300
+                            Name ="Etichetta1"
+                            Caption ="ORDINE"
+                            GUID = Begin
+                                0xb826266bb34ff34484b519235c0e2cb4
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =900
+                    Top =40
+                    Width =1100
+                    Height =300
+                    ColumnWidth =1100
+                    TabIndex =1
+                    Name ="TIPO"
+                    ControlSource ="TIPO"
+                    StatusBarText ="MODULI, FORMS, QUERY, REPORTS, MACRO = esporta;  COLLEGA = tabella da collegare"
+                    GUID = Begin
+                        0x41226380e2733f4e915d888312b36623
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =900
+                            Top =40
+                            Width =1100
+                            Height =300
+                            Name ="Etichetta3"
+                            Caption ="TIPO"
+                            GUID = Begin
+                                0x8930a83c4477c54b8df82dc84c2abe88
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =2040
+                    Top =40
+                    Width =3800
+                    Height =300
+                    ColumnWidth =3800
+                    TabIndex =2
+                    Name ="NOME"
+                    ControlSource ="NOME"
+                    StatusBarText ="nome dell oggetto in TB12"
+                    GUID = Begin
+                        0x223822119132114f8d95d5434a3107b5
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =2040
+                            Top =40
+                            Width =3800
+                            Height =300
+                            Name ="Etichetta5"
+                            Caption ="NOME"
+                            GUID = Begin
+                                0xf7a395daca68ca41ae86963f3c50843a
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =5880
+                    Top =40
+                    Width =4000
+                    Height =300
+                    ColumnWidth =4000
+                    TabIndex =3
+                    Name ="DESCRIZIONE"
+                    ControlSource ="DESCRIZIONE"
+                    StatusBarText ="descrizione (nelle pagine: suggerimento)"
+                    GUID = Begin
+                        0x97f0517d5f9f69419b20efbc48dbcc82
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =5880
+                            Top =40
+                            Width =4000
+                            Height =300
+                            Name ="Etichetta7"
+                            Caption ="DESCRIZIONE"
+                            GUID = Begin
+                                0xc198a8d8135d204aac72a58820e37a15
+                            End
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =9920
+                    Top =40
+                    Width =700
+                    Height =300
+                    ColumnWidth =700
+                    TabIndex =4
+                    Name ="ATTIVO"
+                    ControlSource ="ATTIVO"
+                    StatusBarText ="No = escluso"
+                    GUID = Begin
+                        0xbaa67e9a2d73a3438e9fa58c0f19d807
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =9920
+                            Top =40
+                            Width =700
+                            Height =300
+                            Name ="Etichetta9"
+                            Caption ="ATTIVO"
+                            GUID = Begin
+                                0x370c1e4e21c6cc41adb47b1af2c6d3cd
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =10660
+                    Top =40
+                    Width =3000
+                    Height =300
+                    ColumnWidth =3000
+                    TabIndex =5
+                    Name ="NOTE"
+                    ControlSource ="NOTE"
+                    GUID = Begin
+                        0x8f23e92a1d411845a8911778a2e224f0
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =10660
+                            Top =40
+                            Width =3000
+                            Height =300
+                            Name ="Etichetta11"
+                            Caption ="NOTE"
+                            GUID = Begin
+                                0x1cc3817168840142868867a46dc58eb5
+                            End
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

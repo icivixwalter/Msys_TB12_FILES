@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_00_INDICE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>APRI CARTELLE E FILE - guida generale - Guida della sottomaschera APRI CARTELLE E FILE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della sottomaschera APRI CARTELLE E FILE</h1><p>Sottomaschera <b>Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE</b> - si distribuisce a tutti i progetti MSys</p></header>
+<nav><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_00_INDICE.html" class="qui">Guida generale</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_01_NAVIGAZIONE.html">Navigazione</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_02_DATABASE.html">Database</a><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_03_PULSANTI.html">Pulsanti</a></nav>
+<main>
+<h1 class="pagina">APRI CARTELLE E FILE - guida generale</h1>
+<div class="box"><p><b>A cosa serve.</b> Da qualunque progetto MSys permette di <b>muoversi tra le cartelle del progetto</b>, **aprire file e
+cartelle<b> e </b>aprire il frontend e i backend** del progetto, senza conoscerne i percorsi. La sottomaschera non ha
+percorsi scritti nel codice: li ricava dal database in cui si trova (il <b>progetto ospite</b>), dalle sue tabelle
+collegate e dal registro dei progetti della TB12.</p></div>
+<h2>Dove si trova</h2>
+<ul>
+<li>È una pagina della form unica <code>Msys_TB12_FILES_FrmM01_GESTIONI</code> (<b>APRI CARTELLE E FILE</b>); si può aprire anche da sola.</li>
+<li>Arriva in ogni progetto con il pulsante <b>DISTRIBUISCI</b> della TB12 (è nell'elenco OGGETTI DA DISTRIBUIRE).</li>
+<li>Per mostrarla in un progetto basta una riga nella pagina SERVIZI della TB12 con
+<code>SOTTOFORM = Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE</code>.</li>
+</ul>
+<h2>Com'è fatta</h2>
+<pre><code> PROGETTO [ MSys_TB99_LINK  v ] [OSPITE]   Cartella progetto  C:\...\MSys_TB99_LINK
+ +-- DATABASE DEL PROGETTO ----------- [?] -+  +-- CARTELLA MOSTRATA ------------------------------ [?] -+
+ | QUESTO DATABASE  | MSys_TB99_LINK.mdb    |  | C:\...\MSys_TB99_LINK          [SU][SFOGLIA][ESPLORA]  |
+ | BACKEND (3 tab.) | MSys_DF01.mdb         |  | Filtro file [*.mdb]  [AGGIORNA]                        |
+ | REGISTRO TB12    | Msys_TB12_FILES.mdb   |  | [cartella]  MDB                                        |
+ | [APRI DATABASE] [VAI ALLA SUA CARTELLA]  |  | MDB         MSys_TB99_LINK.mdb   1,2 MB  22/11/2026    |
+ | VAI ALLE CARTELLE DEL PROGETTO           |  | Selezionato  C:\...\MSys_TB99_LINK.mdb                 |
+ | [PROGETTO] [MDB] [OBJECT] [HELP HTML]    |  | [APRI] [SCEGLI E APRI FILE...] [PROPRIETA'] [COPIA]    |
+ | [LOGS]                                   |  |                                                        |
+ +------------------------------------------+  +--------------------------------------------------------+
+ riga di stato: cosa e' successo (cartelle e file trovati, file aperto, errori)</code></pre>
+<ul>
+<li><b>In alto</b>: il progetto mostrato e la sua cartella.</li>
+<li><b>A sinistra</b>: i database del progetto e i pulsanti per saltare alle cartelle tipiche (PROGETTO, MDB, OBJECT, HTML, LOGS).</li>
+<li><b>A destra</b>: il navigatore: cartella mostrata, filtro, elenco di sottocartelle e file, azioni sull'elemento selezionato.</li>
+<li><b>In basso</b>: la riga di stato.</li>
+</ul>
+<h2>Uso in tre gesti</h2>
+<ol>
+<li><b>Doppio clic su una cartella</b> dell'elenco a destra: ci entra. <b>SU</b> torna indietro.</li>
+<li><b>Doppio clic su un file</b>: lo apre con il suo programma (PDF, Word, Excel, testo, html...).</li>
+<li><b>Doppio clic su un database</b> (a sinistra o a destra): lo apre in una <b>nuova finestra di Access</b>.</li>
+</ol>
+<p>Un clic semplice seleziona l'elemento: il percorso compare in <b>Selezionato</b> e i pulsanti APRI, PROPRIETA'
+e COPIA PERCORSO lavorano su quello.</p>
+<h2>Il progetto ospite e gli altri progetti</h2>
+<p>All'apertura il progetto è quello in cui si trova la form (per esempio in <code>MSys_TB99_LINK.mdb</code> è <code>MSys_TB99_LINK</code>).
+Dalla casella <b>PROGETTO</b> si può scegliere un altro progetto del registro TB12: la form usa il suo <code>PATH_DB</code>
+e mostra le sue cartelle e i suoi database. <b>OSPITE</b> riporta al progetto di partenza.</p>
+<h2>Le pagine di questa guida</h2>
+<table><tr><th>Pagina</th><th>Contenuto</th><th>Pulsante</th></tr>
+<tr><td><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_01_NAVIGAZIONE.html">Navigazione</a></td><td>cartelle del progetto, elenco, filtro, apertura dei file</td><td><b>?</b> accanto a CARTELLA MOSTRATA</td></tr>
+<tr><td><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_02_DATABASE.html">Database</a></td><td>frontend, backend, registro TB12, stato aperto/chiuso</td><td><b>?</b> accanto a DATABASE DEL PROGETTO</td></tr>
+<tr><td><a href="Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_03_PULSANTI.html">Pulsanti</a></td><td>ogni pulsante e ogni casella, uno per uno</td><td><b>? PULSANTI</b> in alto</td></tr>
+</table>
+<p>Passando il mouse su ogni pulsante compare anche un suggerimento breve.</p>
+<h2>Note tecniche</h2>
+<ul>
+<li>Il lavoro con file e cartelle lo fa la classe <code>MSys_TB12_Cls02_FILE</code>: API Windows Unicode, funziona a 32 e 64 bit e
+con percorsi oltre 260 caratteri. Gli errori della classe finiscono in <code>&lt;cartella del database&gt;\Logs\</code>.</li>
+<li>Il registro dei progetti e gli help li gestisce il modulo <code>MSys_TB12_Mdl03_SERVIZI</code>. Senza il registro collegato
+la form funziona lo stesso, solo per il progetto ospite.</li>
+<li>Gli help si cercano prima nel progetto ospite, poi nella TB12: basta scriverli una volta qui.</li>
+<li>La versione precedente della form (prove con percorsi fissi) è conservata come
+<code>Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_OLD_2026_11_22</code>.</li>
+</ul>
+</main>
+<footer>Guida della sottomaschera APRI CARTELLE E FILE - versione 2.0 del 22/11/2026 (riscritta sulla classe MSys_TB12_Cls02_FILE) - generata il 22/11/2026 da Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE_HELP_00_INDICE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

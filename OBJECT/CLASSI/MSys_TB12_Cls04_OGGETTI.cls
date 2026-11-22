@@ -94,22 +94,22 @@ End Property
 Public Property Let TabellaElenco(ByVal v As String)
     m_TabellaElenco_s = v
 End Property
-Public Property Get CampoProgetto() As String
-    CampoProgetto = m_CampoProgetto_s
+Public Property Get campoProgetto() As String
+    campoProgetto = m_CampoProgetto_s
 End Property
-Public Property Let CampoProgetto(ByVal v As String)
+Public Property Let campoProgetto(ByVal v As String)
     m_CampoProgetto_s = v
 End Property
-Public Property Get CampoTipo() As String
-    CampoTipo = m_CampoTipo_s
+Public Property Get campoTipo() As String
+    campoTipo = m_CampoTipo_s
 End Property
-Public Property Let CampoTipo(ByVal v As String)
+Public Property Let campoTipo(ByVal v As String)
     m_CampoTipo_s = v
 End Property
-Public Property Get CampoNome() As String
-    CampoNome = m_CampoNome_s
+Public Property Get campoNome() As String
+    campoNome = m_CampoNome_s
 End Property
-Public Property Let CampoNome(ByVal v As String)
+Public Property Let campoNome(ByVal v As String)
     m_CampoNome_s = v
 End Property
 Public Property Get CampoData() As String
@@ -150,7 +150,7 @@ Public Function ElencoOggetti(Optional ByVal tipo As String = "TUTTI", Optional 
                               Optional ByVal percorsoDb As String = vbNullString, Optional ByVal escludiSistema As Boolean = True) As Collection
 '//#03.01# = Collection di "TIPO|NOME" del database corrente (percorsoDb vuoto) o di un database esterno
 Const PROC As String = "ElencoOggetti"
-Dim sPos_s As String, coll As New Collection, db As DAO.database, bEsterno As Boolean
+Dim sPos_s As String, coll As New Collection, db As DAO.Database, bEsterno As Boolean
 Dim td As DAO.TableDef, qd As DAO.QueryDef, doc As DAO.Document, cnt As DAO.Container, vT As Variant, sCont_s As String, sTipi_s As String
 On Error GoTo ERRORE
     '//#03.01.01# = apertura: corrente oppure esterno in sola lettura
@@ -342,7 +342,7 @@ Public Function AccodaElencoInTabella(ByVal codiceProgetto As String, Optional B
 '//#06.01# = scrive gli oggetti in TabellaElenco (locale o collegata) per il progetto indicato, senza doppioni.
 '           Restituisce le righe aggiunte; -1 in caso di errore
 Const PROC As String = "AccodaElencoInTabella"
-Dim sPos_s As String, db As DAO.database, rs As DAO.Recordset, v As Variant, vP As Variant, nAgg_l As Long, nGia_l As Long, sCrit_s As String
+Dim sPos_s As String, db As DAO.Database, rs As DAO.Recordset, v As Variant, vP As Variant, nAgg_l As Long, nGia_l As Long, sCrit_s As String
 On Error GoTo ERRORE
     '//#06.01.01# = tabella e campi presenti nel database corrente
     sPos_s = "06.01.01"
@@ -366,10 +366,10 @@ On Error GoTo ERRORE
         rs.FindFirst sCrit_s
         If rs.NoMatch Then
             rs.AddNew
-            rs.Fields(m_CampoProgetto_s).value = codiceProgetto
-            rs.Fields(m_CampoTipo_s).value = vP(0)
-            rs.Fields(m_CampoNome_s).value = vP(1)
-            If Len(m_CampoData_s) > 0 Then If CampoPresente(db, m_TabellaElenco_s, m_CampoData_s) Then rs.Fields(m_CampoData_s).value = Now
+            rs.Fields(m_CampoProgetto_s).Value = codiceProgetto
+            rs.Fields(m_CampoTipo_s).Value = vP(0)
+            rs.Fields(m_CampoNome_s).Value = vP(1)
+            If Len(m_CampoData_s) > 0 Then If CampoPresente(db, m_TabellaElenco_s, m_CampoData_s) Then rs.Fields(m_CampoData_s).Value = Now
             rs.Update
             nAgg_l = nAgg_l + 1
         Else
@@ -427,7 +427,7 @@ Public Function TipoValido(ByVal tipo As String) As Boolean
     TipoValido = (TipoAccess(tipo) >= 0)
 End Function
 
-Private Function CampoPresente(ByVal db As DAO.database, ByVal sTabella As String, ByVal sCampo As String) As Boolean
+Private Function CampoPresente(ByVal db As DAO.Database, ByVal sTabella As String, ByVal sCampo As String) As Boolean
     On Error Resume Next
     CampoPresente = (Len(db.TableDefs(sTabella).Fields(sCampo).Name) > 0)
 End Function
@@ -465,6 +465,6 @@ End Sub
 Private Function LOG_Cartella() As String
 '//#90.04# = cartella impostata oppure <cartella del database>\Logs (creata se manca)
     On Error Resume Next
-    If Len(m_CartellaLog_s) > 0 Then LOG_Cartella = m_CartellaLog_s Else LOG_Cartella = CurrentProject.path & "\Logs"
+    If Len(m_CartellaLog_s) > 0 Then LOG_Cartella = m_CartellaLog_s Else LOG_Cartella = CurrentProject.Path & "\Logs"
     If Len(Dir$(LOG_Cartella, vbDirectory)) = 0 Then MkDir LOG_Cartella
 End Function

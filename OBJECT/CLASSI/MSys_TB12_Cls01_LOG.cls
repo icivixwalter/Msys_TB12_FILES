@@ -15,12 +15,16 @@ Option Explicit
 '  SCOPO     : logger per il codice applicativo (form, moduli, altre classi): errori con la posizione
 '              nel codice, messaggi informativi, file personalizzati, manutenzione dei log.
 '              Ogni riga va identica in Debug.Print e nel file.
-'  SOSTITUISCE: Msys_TB12_FILES_CLASSE_clsLogger e CLASSE_clsLogger (stessi nomi pubblici)
+'  UNIFICA   : Msys_TB12_FILES_CLASSE_clsLogger (eliminata il 2026-11-22) e CLASSE_clsLogger.
+'              Restano gli stessi nomi pubblici: ScriviLogErrore, ScriviInfo, ScriviLogEvento,
+'              ScriviLogPersonalizzato, PulisciLog, DimensioneLog, ContaLinieLog, VisualizzaLog.
+'              Nei metodi di manutenzione il parametro accetta sia un filtro (es. "*.txt") sia
+'              i vecchi valori "ERRORI" | "INFO" | "TUTTI".
 '  DIPENDENZE: nessuna. La classe si importa da sola in qualsiasi progetto Access.
 '  LOG       : <cartella del database>\Logs\<NomeBase>_<TIPO>_AAAA_MM_GG.txt
 '              NomeBase predefinito = MSys_TB12_Cls01_LOG ; TIPO = ERRORI | INFO
 '              riga = data ora | Origine | Funzione | Pos: SS.PP.ss | Esito | testo
-'  VERSIONE  : 1.0 - 2026-11-15
+'  VERSIONE  : 1.1 - 2026-11-22  (1.0 - 2026-11-15)
 '--------------------------------------------------------------------------------------------------
 '  INDICE DELLE SEZIONI, DEI PARAGRAFI E DEI SOTTOPARAGRAFI  (cerca l'etichetta, es. #03.02.01#)
 '--------------------------------------------------------------------------------------------------
@@ -39,11 +43,15 @@ Option Explicit
 '  #04#  FILE_DI_LOG = percorsi e scrittura fisica
 '        #04.01# = CartellaLogs          #04.01.01# cartella impostata o <db>\Logs  #04.01.02# creazione
 '        #04.02# = PercorsoFile          (per TIPO e giorno)
-'        #04.03# = ScriviRiga            #04.03.01# Debug.Print  #04.03.02# file  #04.03.03# emergenza
+'        #04.03# = ComponiRiga           (formato unico della riga)
+'        #04.04# = ScriviRiga            (riga nel file del giorno per TIPO)
+'        #04.05# = ScriviSuFile          #04.05.01# Debug.Print  #04.05.02# file  #04.05.03# emergenza
 '  #05#  MANUTENZIONE = pulizia, dimensione, conteggio, visualizzazione
 '        #05.01# = PulisciLog            #05.01.01# scadenza  #05.01.02# scansione ed eliminazione
 '        #05.02# = DimensioneLog         #05.03# = ContaRigheLog (alias ContaLinieLog)
 '        #05.04# = VisualizzaLog
+'        #05.05# = FiltroLog             (filtro oppure ERRORI | INFO | TUTTI)
+'        #05.06# = ElencoFileLog         (file della cartella Logs che corrispondono al filtro)
 '  #06#  EMERGENZA = scrittura quando il file normale non e' scrivibile
 '        #06.01# = ScriviEmergenza       (%TEMP%\MSys_TB12_Cls01_LOG_EMERGENZA.txt)
 '==================================================================================================
@@ -57,6 +65,7 @@ Option Explicit
 Private Const NOME_CLASSE As String = "MSys_TB12_Cls01_LOG"
 Private Const TIPO_ERRORI As String = "ERRORI"
 Private Const TIPO_INFO As String = "INFO"
+Private Const FILTRO_TUTTI As String = "*.txt"
 
 '//#01.02# = variabili della classe
 Private m_CartellaLog_s As String
@@ -89,7 +98,9 @@ Public Property Get CartellaLog() As String
     CartellaLog = CartellaLogs()
 End Property
 Public Property Let CartellaLog(ByVal par_Cartella_s As String)
-    m_CartellaLog_s = par_Cartella_s
+    '//cartella dei log; se vuota = <cartella del database>\Logs
+    m_CartellaLog_s = Trim$(par_Cartella_s)
+    If Right$(m_CartellaLog_s, 1) = "\" Then m_CartellaLog_s = Left$(m_CartellaLog_s, Len(m_CartellaLog_s) - 1)
 End Property
 Public Property Get NomeBase() As String
     NomeBase = m_NomeBase_s
@@ -126,12 +137,15 @@ End Property
 '## #03# SCRITTURA = metodi pubblici di scrittura
 '##################################################################################################
 
-Public Sub Scrivi(ByVal funzione As String, ByVal posizione As String, ByVal esito As String, ByVal testo As String)
-'//#03.01# = riga generica: esito INIZIO, OK, INFO, AVVISO, ERRORE, FINE. ERRORE va nel file ERRORI, il resto in INFO
-    If UCase$(esito) = "ERRORE" Then
-        ScriviRiga TIPO_ERRORI, funzione, posizione, esito, testo
+Public Sub Scrivi(ByVal funzione As String, ByVal posizione As String, ByVal Esito As String, ByVal testo As String)
+'//#03.01# = riga generica: esito INIZIO, OK, INFO, AVVISO, ERRORE, FINE.
+'//          ERRORE va nel file ERRORI e in copia nel file INFO (sequenza completa in un solo file)
+    If UCase$(Esito) = "ERRORE" Then
+        m_UltimoErrore_s = "#" & posizione & "# " & funzione & " - " & testo
+        ScriviRiga TIPO_ERRORI, funzione, posizione, Esito, testo
+        ScriviRiga TIPO_INFO, funzione, posizione, Esito, testo, False
     Else
-        ScriviRiga TIPO_INFO, funzione, posizione, esito, testo
+        ScriviRiga TIPO_INFO, funzione, posizione, Esito, testo
     End If
 End Sub
 
@@ -151,33 +165,22 @@ Public Sub ScriviLogErrore(ByVal nomeFunzione As String, ByVal NumeroErrore As L
     ScriviErrore nomeFunzione, IIf(RigaErrore > 0, "riga " & RigaErrore, "-"), NumeroErrore, DescrizioneErrore
 End Sub
 
-'//#03.04# = messaggi informativi (compatibili)
+'//#03.04# = messaggi informativi (compatibili; ScriviLogEvento e' un alias di ScriviInfo)
 Public Sub ScriviInfo(ByVal nomeFunzione As String, ByVal messaggio As String)
     ScriviRiga TIPO_INFO, nomeFunzione, "-", "INFO", messaggio
 End Sub
 Public Sub ScriviLogEvento(ByVal nomeFunzione As String, ByVal messaggio As String)
-    ScriviRiga TIPO_INFO, nomeFunzione, "-", "INFO", messaggio
+    ScriviInfo nomeFunzione, messaggio
 End Sub
 
-Public Sub ScriviLogPersonalizzato(ByVal nomeFunzione As String, ByVal messaggio As String, ByVal nomeFile As String)
+Public Sub ScriviLogPersonalizzato(ByVal nomeFunzione As String, ByVal messaggio As String, ByVal NomeFile As String)
 '//#03.05# = riga in un file scelto dal chiamante dentro la cartella Logs (es. "Importazioni.txt")
-Dim sRiga_s As String, iF_i As Integer
-    If Not m_Attivo_b Then Exit Sub
-    On Error GoTo ERRORE
-    sRiga_s = ComponiRiga(nomeFunzione, "-", "INFO", messaggio)
-    If m_AVideo_b Then Debug.Print sRiga_s
-    iF_i = FreeFile
-    Open CartellaLogs() & "\" & nomeFile For Append As #iF_i
-    Print #iF_i, sRiga_s
-    Close #iF_i
-    Exit Sub
-ERRORE:
-    ScriviEmergenza "ScriviLogPersonalizzato", Err.Number, Err.Description & " [" & nomeFile & "]"
+    ScriviSuFile CartellaLogs() & "\" & NomeFile, nomeFunzione, ComponiRiga(nomeFunzione, "-", "INFO", messaggio), True
 End Sub
 
-Public Sub Separatore(Optional ByVal titolo As String = vbNullString)
+Public Sub Separatore(Optional ByVal TITOLO As String = vbNullString)
 '//#03.06# = riga di separazione, utile all'inizio di una procedura lunga
-    ScriviRiga TIPO_INFO, "----------", "-----", "------", "========== " & titolo & " =========="
+    ScriviRiga TIPO_INFO, "----------", "-----", "------", "========== " & TITOLO & " =========="
 End Sub
 
 
@@ -189,7 +192,7 @@ Public Function CartellaLogs() As String
 '//#04.01# = cartella dei log
     On Error Resume Next
     '//#04.01.01# = cartella impostata oppure <cartella del database>\Logs
-    If Len(m_CartellaLog_s) > 0 Then CartellaLogs = m_CartellaLog_s Else CartellaLogs = CurrentProject.path & "\Logs"
+    If Len(m_CartellaLog_s) > 0 Then CartellaLogs = m_CartellaLog_s Else CartellaLogs = CurrentProject.Path & "\Logs"
     '//#04.01.02# = creazione se manca
     If Len(Dir$(CartellaLogs, vbDirectory)) = 0 Then MkDir CartellaLogs
 End Function
@@ -201,27 +204,33 @@ Public Function PercorsoFile(Optional ByVal tipo As String = TIPO_ERRORI, Option
 End Function
 
 Private Function ComponiRiga(ByVal sFunz As String, ByVal sPos As String, ByVal sEsito As String, ByVal sTesto As String) As String
+'//#04.03# = formato unico della riga (file del giorno, file personalizzato, Debug.Print)
     ComponiRiga = Format$(Now, "yyyy-mm-dd hh:nn:ss") & " | Origine: " & m_Origine_s & " | Funzione: " & sFunz & _
                   " | Pos: " & Left$(sPos & Space$(8), 8) & " | Esito: " & Left$(sEsito & Space$(6), 6) & " | " & sTesto
 End Function
 
 Private Sub ScriviRiga(ByVal sTipo As String, ByVal sFunz As String, ByVal sPos As String, ByVal sEsito As String, ByVal sTesto As String, Optional ByVal bAVideo As Boolean = True)
-'//#04.03# = scrittura fisica della riga
-Dim sRiga_s As String, iF_i As Integer
+'//#04.04# = riga nel file del giorno per TIPO
+    If Not m_Attivo_b Then Exit Sub
+    ScriviSuFile PercorsoFile(sTipo), sFunz, ComponiRiga(sFunz, sPos, sEsito, sTesto), bAVideo
+End Sub
+
+Private Sub ScriviSuFile(ByVal sPercorso As String, ByVal sFunz As String, ByVal sRiga As String, ByVal bAVideo As Boolean)
+'//#04.05# = scrittura fisica: unico punto in cui si apre un file di log
+Dim iF_i As Integer
     If Not m_Attivo_b Then Exit Sub
     On Error GoTo ERRORE
-    sRiga_s = ComponiRiga(sFunz, sPos, sEsito, sTesto)
-    '//#04.03.01# = Debug.Print (stessa riga del file)
-    If m_AVideo_b And bAVideo Then Debug.Print sRiga_s
-    '//#04.03.02# = file del giorno, in coda
+    '//#04.05.01# = Debug.Print (stessa riga del file)
+    If m_AVideo_b And bAVideo Then Debug.Print sRiga
+    '//#04.05.02# = file in coda
     iF_i = FreeFile
-    Open PercorsoFile(sTipo) For Append As #iF_i
-    Print #iF_i, sRiga_s
+    Open sPercorso For Append As #iF_i
+    Print #iF_i, sRiga
     Close #iF_i
     Exit Sub
 ERRORE:
-    '//#04.03.03# = se il file non e' scrivibile: file di emergenza in %TEMP%
-    ScriviEmergenza sFunz, Err.Number, Err.Description & " | riga persa: " & sTesto
+    '//#04.05.03# = se il file non e' scrivibile: file di emergenza in %TEMP%
+    ScriviEmergenza sFunz, Err.Number, Err.Description & " [" & sPercorso & "] | riga persa: " & sRiga
 End Sub
 
 
@@ -229,52 +238,39 @@ End Sub
 '## #05# MANUTENZIONE = pulizia, dimensione, conteggio, visualizzazione
 '##################################################################################################
 
-Public Function PulisciLog(Optional ByVal giorni As Integer = 30, Optional ByVal filtro As String = "*.txt") As Long
+Public Function PulisciLog(Optional ByVal giorni As Integer = 30, Optional ByVal filtro As String = FILTRO_TUTTI) As Long
 '//#05.01# = elimina i file della cartella Logs piu' vecchi di N giorni; restituisce quanti ne ha eliminati
-Dim sCart_s As String, sNome_s As String, dScad As Date, coll As New Collection, v As Variant
+Dim dScad As Date, v As Variant
     On Error GoTo ERRORE
     '//#05.01.01# = data di scadenza
     dScad = Date - giorni
-    sCart_s = CartellaLogs()
-    '//#05.01.02# = scansione (prima raccolgo i nomi, poi elimino: Dir non va modificato mentre gira)
-    sNome_s = Dir$(sCart_s & "\" & filtro)
-    Do While Len(sNome_s) > 0
-        If FileDateTime(sCart_s & "\" & sNome_s) < dScad Then coll.Add sCart_s & "\" & sNome_s
-        sNome_s = Dir$()
-    Loop
-    For Each v In coll
-        Kill v
-        PulisciLog = PulisciLog + 1
+    '//#05.01.02# = scansione ed eliminazione (elenco raccolto prima: Dir non va modificato mentre gira)
+    For Each v In ElencoFileLog(filtro)
+        If FileDateTime(v) < dScad Then
+            Kill v
+            PulisciLog = PulisciLog + 1
+        End If
     Next v
-    ScriviRiga TIPO_INFO, "PulisciLog", "05.01.02", "OK", PulisciLog & " file eliminati (piu' vecchi di " & giorni & " giorni, filtro " & filtro & ")"
+    ScriviRiga TIPO_INFO, "PulisciLog", "05.01.02", "OK", PulisciLog & " file eliminati (piu' vecchi di " & giorni & " giorni, filtro " & FiltroLog(filtro) & ")"
     Exit Function
 ERRORE:
     ScriviErrore "PulisciLog", "05.01.02", Err.Number, Err.Description
 End Function
 
-Public Function DimensioneLog(Optional ByVal filtro As String = "*.txt") As Double
+Public Function DimensioneLog(Optional ByVal filtro As String = FILTRO_TUTTI) As Double
 '//#05.02# = byte occupati dai file di log che corrispondono al filtro
-Dim sCart_s As String, sNome_s As String
+Dim v As Variant
     On Error Resume Next
-    sCart_s = CartellaLogs()
-    sNome_s = Dir$(sCart_s & "\" & filtro)
-    Do While Len(sNome_s) > 0
-        DimensioneLog = DimensioneLog + FileLen(sCart_s & "\" & sNome_s)
-        sNome_s = Dir$()
-    Loop
+    For Each v In ElencoFileLog(filtro)
+        DimensioneLog = DimensioneLog + FileLen(v)
+    Next v
 End Function
 
-Public Function ContaRigheLog(Optional ByVal filtro As String = "*.txt") As Long
+Public Function ContaRigheLog(Optional ByVal filtro As String = FILTRO_TUTTI) As Long
 '//#05.03# = numero di righe nei file di log che corrispondono al filtro
-Dim sCart_s As String, sNome_s As String, coll As New Collection, v As Variant, iF_i As Integer, sRiga_s As String
+Dim v As Variant, iF_i As Integer, sRiga_s As String
     On Error Resume Next
-    sCart_s = CartellaLogs()
-    sNome_s = Dir$(sCart_s & "\" & filtro)
-    Do While Len(sNome_s) > 0
-        coll.Add sCart_s & "\" & sNome_s
-        sNome_s = Dir$()
-    Loop
-    For Each v In coll
+    For Each v In ElencoFileLog(filtro)
         iF_i = FreeFile
         Open v For Input As #iF_i
         Do While Not EOF(iF_i)
@@ -284,7 +280,7 @@ Dim sCart_s As String, sNome_s As String, coll As New Collection, v As Variant, 
         Close #iF_i
     Next v
 End Function
-Public Function ContaLinieLog(Optional ByVal filtro As String = "*.txt") As Long
+Public Function ContaLinieLog(Optional ByVal filtro As String = FILTRO_TUTTI) As Long
     ContaLinieLog = ContaRigheLog(filtro)
 End Function
 
@@ -302,6 +298,29 @@ Dim sFile_s As String
 ERRORE:
     ScriviErrore "VisualizzaLog", "05.04", Err.Number, Err.Description
 End Sub
+
+Private Function FiltroLog(ByVal filtro As String) As String
+'//#05.05# = filtro dei file: un filtro vero (es. "*.txt") oppure i valori della vecchia classe
+    Select Case UCase$(Trim$(filtro))
+        Case vbNullString, "TUTTI": FiltroLog = FILTRO_TUTTI
+        Case TIPO_ERRORI:           FiltroLog = "*_" & TIPO_ERRORI & "_*.txt"
+        Case TIPO_INFO:             FiltroLog = "*_" & TIPO_INFO & "_*.txt"
+        Case Else:                  FiltroLog = filtro
+    End Select
+End Function
+
+Private Function ElencoFileLog(ByVal filtro As String) As Collection
+'//#05.06# = percorsi completi dei file della cartella Logs che corrispondono al filtro
+Dim sCart_s As String, sNome_s As String
+    Set ElencoFileLog = New Collection
+    On Error Resume Next
+    sCart_s = CartellaLogs()
+    sNome_s = Dir$(sCart_s & "\" & FiltroLog(filtro))
+    Do While Len(sNome_s) > 0
+        ElencoFileLog.Add sCart_s & "\" & sNome_s
+        sNome_s = Dir$()
+    Loop
+End Function
 
 
 '##################################################################################################
@@ -321,3 +340,5 @@ Dim iF_i As Integer, sRiga_s As String
     Print #iF_i, sRiga_s
     Close #iF_i
 End Sub
+
+

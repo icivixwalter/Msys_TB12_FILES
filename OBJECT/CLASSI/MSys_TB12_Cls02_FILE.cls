@@ -760,29 +760,29 @@ End Function
 Public Function SelezionaFile(Optional ByVal filtroDescrizione As String = "Tutti i file (*.*)", _
                               Optional ByVal filtroEstensione As String = "*.*", _
                               Optional ByVal cartellaIniziale As String = vbNullString, _
-                              Optional ByVal titolo As String = "Seleziona un file") As String
+                              Optional ByVal TITOLO As String = "Seleziona un file") As String
 '//#09.01# = un file; stringa vuota se annullato
 Dim coll As Collection
-    Set coll = DIALOGO_File(False, filtroDescrizione, filtroEstensione, cartellaIniziale, titolo)
+    Set coll = DIALOGO_File(False, filtroDescrizione, filtroEstensione, cartellaIniziale, TITOLO)
     If coll.Count > 0 Then SelezionaFile = coll(1)
 End Function
 
 Public Function SelezionaFileMultipli(Optional ByVal filtroDescrizione As String = "Tutti i file (*.*)", _
                                       Optional ByVal filtroEstensione As String = "*.*", _
                                       Optional ByVal cartellaIniziale As String = vbNullString, _
-                                      Optional ByVal titolo As String = "Seleziona uno o piu' file") As Collection
+                                      Optional ByVal TITOLO As String = "Seleziona uno o piu' file") As Collection
 '//#09.02# = piu' file; Collection vuota se annullato
-    Set SelezionaFileMultipli = DIALOGO_File(True, filtroDescrizione, filtroEstensione, cartellaIniziale, titolo)
+    Set SelezionaFileMultipli = DIALOGO_File(True, filtroDescrizione, filtroEstensione, cartellaIniziale, TITOLO)
 End Function
 
 Public Function SelezionaCartella(Optional ByVal cartellaIniziale As String = vbNullString, _
-                                  Optional ByVal titolo As String = "Seleziona una cartella") As String
+                                  Optional ByVal TITOLO As String = "Seleziona una cartella") As String
 '//#09.03# = una cartella; stringa vuota se annullato
 Const PROC As String = "SelezionaCartella"
 Dim fd As Object
 On Error GoTo ERRORE
     Set fd = Application.fileDialog(4)
-    fd.Title = titolo
+    fd.Title = TITOLO
     If Len(cartellaIniziale) > 0 Then fd.InitialFileName = UnisciPercorso(PercorsoSenzaPrefisso(cartellaIniziale), vbNullString)
     If fd.Show = -1 Then SelezionaCartella = fd.SelectedItems(1)
     LOG_Passo PROC, "09.03", "scelta: " & SelezionaCartella
@@ -798,13 +798,13 @@ Public Function SalvaFile(Optional ByVal filtroDescrizione As String = "Tutti i 
                           Optional ByVal filtroEstensione As String = "*.*", _
                           Optional ByVal cartellaIniziale As String = vbNullString, _
                           Optional ByVal nomeFileSuggerito As String = vbNullString, _
-                          Optional ByVal titolo As String = "Salva file") As String
+                          Optional ByVal TITOLO As String = "Salva file") As String
 '//#09.04# = percorso scelto per salvare (la finestra Salva con nome di Access non usa filtri)
 Const PROC As String = "SalvaFile"
 Dim fd As Object, sIniz_s As String
 On Error GoTo ERRORE
     Set fd = Application.fileDialog(2)
-    fd.Title = titolo
+    fd.Title = TITOLO
     If Len(cartellaIniziale) > 0 Then sIniz_s = UnisciPercorso(PercorsoSenzaPrefisso(cartellaIniziale), vbNullString)
     fd.InitialFileName = sIniz_s & nomeFileSuggerito
     If fd.Show = -1 Then SalvaFile = fd.SelectedItems(1)
@@ -876,7 +876,7 @@ End Sub
 Private Function LOG_Cartella() As String
 '//#90.04# = cartella del log: impostata dall'utente oppure <cartella del database>\Logs (creata se manca)
     On Error Resume Next
-    If Len(m_CartellaLog_s) > 0 Then LOG_Cartella = m_CartellaLog_s Else LOG_Cartella = CurrentProject.path & "\Logs"
+    If Len(m_CartellaLog_s) > 0 Then LOG_Cartella = m_CartellaLog_s Else LOG_Cartella = CurrentProject.Path & "\Logs"
     If Len(Dir$(LOG_Cartella, vbDirectory)) = 0 Then MkDir LOG_Cartella
 End Function
 
