@@ -3,7 +3,8 @@
 #  md2html.py - converte i file .md di una cartella in pagine .html con lo stesso stile
 #  USO      : python md2html.py "<cartella con i .md>"     (lo lancia GENERA_HTML.bat)
 #  SUPPORTA : # titoli, paragrafi, elenchi - e 1., tabelle | a | b |, blocchi ``` ```, `codice`,
-#             **grassetto**, *corsivo*, [testo](link), righe ---, celle con \| per il carattere |
+#             **grassetto**, *corsivo*, [testo](link), righe ---, celle con \| per il carattere |,
+#             ![didascalia](IMMAGINI/file.png) su una riga sola (se il file manca: riquadro "da aggiungere")
 #  NESSUNA LIBRERIA ESTERNA: basta Python 3.
 #  INDICE
 #  #01# IMPOSTAZIONI = stile della pagina
@@ -13,6 +14,8 @@
 #  #05# CICLO = tutti i .md della cartella -> .html
 # ==================================================================================================
 import html, os, re, sys
+
+CARTELLA = '.'   # cartella dei .md: serve per sapere se le immagini esistono
 
 # --- #01# IMPOSTAZIONI = stile della pagina (tema chiaro e scuro) --------------------------------
 CSS = """
@@ -35,6 +38,9 @@ table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;
 th{background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)} tr:last-child td{border-bottom:0}
 hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 footer{margin-top:40px;font-size:12px;color:var(--muted)}
+figure{margin:0 0 16px} figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+figure.manca div{border:2px dashed var(--line);border-radius:6px;padding:28px 16px;text-align:center;color:var(--muted);background:var(--surface)}
 """
 
 # --- #02# TESTO_IN_RIGA ----------------------------------------------------------------------------
@@ -71,6 +77,17 @@ def converti(md):
             while i < len(righe) and not righe[i].strip().startswith('```'):
                 buf.append(righe[i]); i += 1
             out.append('<pre><code>' + html.escape('\n'.join(buf)) + '</code></pre>'); i += 1; continue
+        # #03.08# immagine su una riga: ![didascalia](IMMAGINI/file.png) ; se il file manca -> riquadro "da aggiungere"
+        m = re.match(r'^\s*!\[([^\]]*)\]\(([^)]+)\)\s*$', r)
+        if m:
+            alt, src = m.group(1), m.group(2)
+            if os.path.isfile(os.path.join(CARTELLA, src)):
+                out.append('<figure><a href="%s"><img src="%s" alt="%s"></a><figcaption>%s</figcaption></figure>'
+                           % (html.escape(src), html.escape(src), html.escape(alt), in_riga(alt)))
+            else:
+                out.append('<figure class="manca"><div>Screenshot da aggiungere: <code>%s</code></div><figcaption>%s</figcaption></figure>'
+                           % (html.escape(src), in_riga(alt)))
+            i += 1; continue
         # #03.02# titoli
         m = re.match(r'^(#{1,4})\s+(.*)$', r)
         if m:
@@ -119,12 +136,14 @@ def pagina(titolo, corpo, menu, attuale):
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<div class="wrap">\n<nav>%s</nav>\n%s\n'
             '<footer>Pagina generata da STRUMENTI\\md2html.py a partire dal file .md con lo stesso nome: per modificarla cambia il .md e lancia GENERA_HTML.bat.</footer>\n'
-            '</div>\n</body>\n</html>\n') % (html.escape(titolo), CSS, voci, corpo)
+            '</div>\n<script src="../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_MENU.js"></script>\n</body>\n</html>\n') % (html.escape(titolo), CSS, voci, corpo)
 
 # --- #05# CICLO ------------------------------------------------------------------------------------
 def main():
     cart = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
     cart = os.path.abspath(cart)
+    global CARTELLA
+    CARTELLA = cart
     files = sorted(f for f in os.listdir(cart) if f.lower().endswith('.md'))
     if not files:
         print('Nessun file .md in', cart); return 1

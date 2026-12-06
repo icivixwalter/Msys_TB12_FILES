@@ -24,6 +24,9 @@ table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;
 th{background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)} tr:last-child td{border-bottom:0}
 hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 footer{margin-top:40px;font-size:12px;color:var(--muted)}
+figure{margin:0 0 16px} figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+figure.manca div{border:2px dashed var(--line);border-radius:6px;padding:28px 16px;text-align:center;color:var(--muted);background:var(--surface)}
 </style>
 </head>
 <body>
@@ -48,5 +51,6 @@ If Not dbc.EseguiElencoQuery(el, True) Then Debug.Print dbc.UltimoReport</code><
 <ul><li><code>#01#</code> IMPOSTAZIONI · <code>#02#</code> CICLO_DI_VITA_E_PROPRIETA</li><li><code>#03#</code> CONNESSIONE: <code>#03.01#</code> Apri (<code>.01</code> chiusura precedente, <code>.02</code> corrente, <code>.03</code> esterno), <code>#03.02#</code>, <code>#03.03#</code></li><li><code>#04#</code> LETTURA · <code>#05#</code> SCRITTURA: <code>#05.01#</code> (<code>.01</code> database, <code>.02</code> Execute), <code>#05.02#</code> (<code>.01</code> esistenza, <code>.02</code> esecuzione, <code>.03</code> esito)</li><li><code>#06#</code> CONTROLLI · <code>#07#</code> ELENCO_QUERY: <code>#07.01#</code> (<code>.01</code> controlli, <code>.02</code> ciclo, <code>.03</code> report), <code>#07.02#</code></li><li><code>#08#</code> TRANSAZIONI · <code>#09#</code> COLLEGAMENTI: <code>#09.01#</code> (<code>.01</code> esistente, <code>.02</code> creazione), <code>#09.02#</code> (<code>.01</code> filtro, <code>.02</code> RefreshLink), <code>#09.03#</code></li><li><code>#10#</code> MANUTENZIONE · <code>#90#</code> LOG_INTERNO</li></ul>
 <footer>Pagina generata da STRUMENTI\md2html.py a partire dal file .md con lo stesso nome: per modificarla cambia il .md e lancia GENERA_HTML.bat.</footer>
 </div>
+<script src="../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_MENU.js"></script>
 </body>
 </html>
