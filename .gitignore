@@ -2,3 +2,7 @@
 AA_SALVATAGGI/
 AA_BACKUP_GITHUB/
 BACKUP_*/
+
+# database Access: fuori dal versionamento (CLAUDE.md, sezione 3); restano solo in locale
+*.mdb
+*.ldb

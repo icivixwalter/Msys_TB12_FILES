@@ -4,11 +4,11 @@ Option Explicit
 '==================================================================================================
 '  MODULO    : MSys_TB12_Mdl01_TEST
 '  PROGETTO  : MSys_TB12_FILES  (mini-progetto TB12)
-'  SCOPO     : test delle 4 classi MSys_TB12_Cls01_LOG, Cls02_FILE, Cls03_DATABASE, Cls04_OGGETTI.
+'  SCOPO     : test delle 4 classi MSys_TB12_Cls01_LOG, Cls04_clsFileSystem, Cls03_DATABASE, Cls04_OGGETTI.
 '              I test automatici lavorano SOLO in %TEMP% (cartelle e database temporanei) e su oggetti
 '              zz_TEST_* del database corrente, che vengono eliminati alla fine.
 '  USO       : finestra Immediata ->  TEST_TUTTI            (tutti i test automatici + riepilogo)
-'                                     TEST_Cls02_FILE       (una sola classe)
+'                                     TEST_Cls02_clsFileSystem       (una sola classe)
 '                                     TEST_INTERATTIVI      (finestre di selezione: servono le risposte dell'utente)
 '  LOG       : <cartella del database>\Logs\MSys_TB12_Mdl01_TEST_AAAA_MM_GG.txt  (stessa riga in Debug.Print)
 '              ogni verifica: Pos (es. 04.02.02) | OK oppure KO | descrizione
@@ -22,7 +22,7 @@ Option Explicit
 '  #03#  TEST_Cls01_LOG
 '        #03.01# = scrittura INFO/ERRORI     #03.02# = errore con posizione
 '        #03.03# = file personalizzato       #03.04# = manutenzione (conteggio, dimensione, pulizia)
-'  #04#  TEST_Cls02_FILE
+'  #04#  TEST_Cls02_clsFileSystem
 '        #04.01# = preparazione              #04.02# = percorso lungo oltre 300 caratteri
 '        #04.03# = file nel percorso lungo   #04.04# = attributi, dimensione, date, parti del percorso
 '        #04.05# = elenchi                   #04.06# = spostamento ed eliminazione
@@ -57,7 +57,7 @@ Public Function TEST_TUTTI(Optional ByVal mostraMessaggio As Boolean = True) As 
     m_Ok_l = 0: m_Ko_l = 0: m_ElencoKo_s = vbNullString
     LOG_TEST "02.00", "------", "========== TEST DELLE CLASSI MSys_TB12 - " & Format$(Now, "dd/mm/yyyy hh:nn") & " =========="
     TEST_Cls01_LOG
-    TEST_Cls02_FILE
+    TEST_Cls02_clsFileSystem
     TEST_Cls03_DATABASE
     TEST_Cls04_OGGETTI
     TEST_TUTTI = "VERIFICHE: " & (m_Ok_l + m_Ko_l) & " - OK: " & m_Ok_l & " - KO: " & m_Ko_l
@@ -102,7 +102,7 @@ On Error GoTo ERRORE
     '//#03.04# = manutenzione
     sPos_s = "03.04"
     VERIFICA "03.04.01", "Cls01 DimensioneLog > 0", lg.DimensioneLog("TEST_LOG*") > 0
-    lg.Attivo = False   'PulisciLog scrive una riga di esito: spento il log, la cartella resta vuota
+    lg.ATTIVO = False   'PulisciLog scrive una riga di esito: spento il log, la cartella resta vuota
     VERIFICA "03.04.02", "Cls01 PulisciLog elimina i 3 file di prova", lg.PulisciLog(-1, "TEST_LOG*") = 3
     VERIFICA "03.04.03", "Cls01 cartella vuota dopo la pulizia", Len(Dir$(sCart_s & "\*.*")) = 0
     RmDir sCart_s
@@ -117,14 +117,14 @@ End Sub
 
 
 '##################################################################################################
-'## #04# TEST_Cls02_FILE
+'## #04# TEST_Cls02_clsFileSystem
 '##################################################################################################
-Public Sub TEST_Cls02_FILE()
-Dim fs As MSys_TB12_Cls02_FILE, sPos_s As String, sBase_s As String, sLungo_s As String, sSeme_s As String
+Public Sub TEST_Cls02_clsFileSystem()
+Dim fs As MSys_TB12_Cls02_clsFileSystem, sPos_s As String, sBase_s As String, sLungo_s As String, sSeme_s As String
 Dim sCopia_s As String, sSpost_s As String, n As Long, iF_i As Integer
 On Error GoTo ERRORE
-    LOG_TEST "04.00", "INIZIO", "MSys_TB12_Cls02_FILE"
-    Set fs = New MSys_TB12_Cls02_FILE
+    LOG_TEST "04.00", "INIZIO", "MSys_TB12_Cls02_clsFileSystem"
+    Set fs = New MSys_TB12_Cls02_clsFileSystem
     '//#04.01# = preparazione: cartella di prova pulita in %TEMP%
     sPos_s = "04.01"
     sBase_s = TEMP_Percorso("MSys_TB12_TEST_FILE")
@@ -144,7 +144,7 @@ On Error GoTo ERRORE
     '//#04.03# = file nel percorso lungo (il seme si scrive con VBA nel percorso corto)
     sPos_s = "04.03"
     sSeme_s = sBase_s & "\seme.txt"
-    iF_i = FreeFile: Open sSeme_s For Output As #iF_i: Print #iF_i, "riga di prova MSys_TB12_Cls02_FILE": Close #iF_i
+    iF_i = FreeFile: Open sSeme_s For Output As #iF_i: Print #iF_i, "riga di prova MSys_TB12_Cls02_clsFileSystem": Close #iF_i
     sCopia_s = sLungo_s & "\copia_seme.txt"
     VERIFICA "04.03.01", "Cls02 FileEsiste percorso corto", fs.FileEsiste(sSeme_s)
     VERIFICA "04.03.02", "Cls02 CopiaFile nel percorso lungo", fs.CopiaFile(sSeme_s, sCopia_s)
@@ -181,7 +181,7 @@ On Error GoTo ERRORE
     VERIFICA "04.07.04", "Cls02 PercorsoBreve di %ProgramFiles%", Len(fs.PercorsoBreve(Environ$("ProgramFiles"))) > 0
 USCITA:
     Set fs = Nothing
-    LOG_TEST "04.99", "FINE", "MSys_TB12_Cls02_FILE"
+    LOG_TEST "04.99", "FINE", "MSys_TB12_Cls02_clsFileSystem"
     Exit Sub
 ERRORE:
     VERIFICA sPos_s, "Cls02 errore imprevisto " & Err.Number & ": " & Err.Description, False
@@ -194,7 +194,7 @@ End Sub
 '##################################################################################################
 Public Sub TEST_Cls03_DATABASE()
 Dim dbc As MSys_TB12_Cls03_DATABASE, dbl As MSys_TB12_Cls03_DATABASE, sPos_s As String
-Dim sDb_s As String, sDb2_s As String, sComp_s As String, el As Collection, x As DAO.database
+Dim sDb_s As String, sDb2_s As String, sComp_s As String, el As Collection, x As DAO.Database
 On Error GoTo ERRORE
     LOG_TEST "05.00", "INIZIO", "MSys_TB12_Cls03_DATABASE"
     '//#05.01# = database di prova in %TEMP%
@@ -269,7 +269,7 @@ End Sub
 '## #06# TEST_Cls04_OGGETTI
 '##################################################################################################
 Public Sub TEST_Cls04_OGGETTI()
-Dim og As MSys_TB12_Cls04_OGGETTI, sPos_s As String, sDb_s As String, x As DAO.database
+Dim og As MSys_TB12_Cls04_OGGETTI, sPos_s As String, sDb_s As String, x As DAO.Database
 On Error GoTo ERRORE
     LOG_TEST "06.00", "INIZIO", "MSys_TB12_Cls04_OGGETTI"
     Set og = New MSys_TB12_Cls04_OGGETTI
@@ -332,17 +332,17 @@ End Sub
 '## #07# TEST_INTERATTIVI = servono le risposte dell'utente (da lanciare a mano)
 '##################################################################################################
 Public Sub TEST_INTERATTIVI()
-Dim fs As New MSys_TB12_Cls02_FILE, lg As New MSys_TB12_Cls01_LOG, s As String, c As Collection, sLungo_s As String, n As Long
+Dim fs As New MSys_TB12_Cls02_clsFileSystem, lg As New MSys_TB12_Cls01_LOG, s As String, c As Collection, sLungo_s As String, n As Long
     '//#07.01# = selezione di un file e scheda proprieta'
-    s = fs.SelezionaFile("Database Access (*.mdb;*.accdb)", "*.mdb;*.accdb", CurrentProject.path, "TEST - scegli un database")
+    s = fs.SelezionaFile("Database Access (*.mdb;*.accdb)", "*.mdb;*.accdb", CurrentProject.PATH, "TEST - scegli un database")
     If Len(s) > 0 Then fs.MostraProprietaFile s
     '//#07.02# = selezione multipla
-    Set c = fs.SelezionaFileMultipli(, , CurrentProject.path, "TEST - scegli piu' file")
+    Set c = fs.SelezionaFileMultipli(, , CurrentProject.PATH, "TEST - scegli piu' file")
     MsgBox "File scelti: " & c.Count, vbInformation, NOME_MODULO
     '//#07.03# = selezione di una cartella e salvataggio
-    s = fs.SelezionaCartella(CurrentProject.path, "TEST - scegli una cartella")
+    s = fs.SelezionaCartella(CurrentProject.PATH, "TEST - scegli una cartella")
     MsgBox "Cartella scelta: " & s, vbInformation, NOME_MODULO
-    s = fs.SalvaFile(, , CurrentProject.path, "PROVA_SALVATAGGIO.txt", "TEST - salva con nome (non viene scritto nulla)")
+    s = fs.SalvaFile(, , CurrentProject.PATH, "PROVA_SALVATAGGIO.txt", "TEST - salva con nome (non viene scritto nulla)")
     MsgBox "Percorso scelto: " & s, vbInformation, NOME_MODULO
     '//#07.04# = apertura in Esplora file di una cartella oltre 260 caratteri
     sLungo_s = TEMP_Percorso("MSys_TB12_TEST_APRI")
@@ -381,7 +381,7 @@ Dim sRiga_s As String, sCart_s As String, iF_i As Integer
     sRiga_s = Format$(Now, "yyyy-mm-dd hh:nn:ss") & " | Modulo: " & NOME_MODULO & " | Pos: " & Left$(sPos & Space$(8), 8) & _
               " | Esito: " & Left$(sEsito & Space$(6), 6) & " | " & sTesto
     Debug.Print sRiga_s
-    sCart_s = CurrentProject.path & "\Logs"
+    sCart_s = CurrentProject.PATH & "\Logs"
     If Len(Dir$(sCart_s, vbDirectory)) = 0 Then MkDir sCart_s
     iF_i = FreeFile
     Open sCart_s & "\" & NOME_MODULO & "_" & Format$(Date, "yyyy_mm_dd") & ".txt" For Append As #iF_i
@@ -400,3 +400,29 @@ Private Sub ELIMINA_SE_ESISTE(ByVal sFile As String)
     If Len(Dir$(sFile)) > 0 Then SetAttr sFile, vbNormal: Kill sFile
 End Sub
 
+Sub PROVA_CONTROLLO_INSIEME_FORMS()
+Dim Obj As Object
+Dim frm As Form
+    Dim Ctrl As Control
+    
+    '//Controllo insieme form  STAMPO LA FORM APERTA FILTRATA
+    For Each Obj In CurrentProject.AllForms
+        If InStr(Obj.Name, "MODELLO_Frm01_M01_GE_FILTRO_M15_H15_L35_NoButton") Then Debug.Print "Forms|" & Obj.Name
+        'Set frm = Forms(obj.Name) '- this had problems as well, so I commented out
+        For Each Ctrl In Forms(Obj.Name).Controls
+            If InStr(Ctrl.Name, "LBL_FILTRO_01") Then Debug.Print "Form|" & Obj.Name & "|" & Ctrl.Name
+        Next Ctrl
+    Next Obj
+    
+End Sub
+
+'//Prova della funzione Controlla_FormGESTIONE_APERTA (spostata da CLASSE_GESTIONE_OGGETTI_DATABASE)
+Private Sub TEST_CHIAMA_Controlla_FormGESTIONE_APERTA()
+    Dim sForm As String, bAperta As Boolean
+    Dim gest As MSys_TB12_cls05_GestioneOggettiAccess
+    Set gest = New MSys_TB12_cls05_GestioneOggettiAccess   'il metodo si chiama su un'istanza, non sul nome della classe
+    sForm = "CUP_Tb01_Frm_M01_GESTIONE_CUP_SCHEDE_H15_L35_NoButton"
+    bAperta = gest.Controlla_SE_OGGETTO_FORM_E_APERTA_pFunct(sForm)
+    If bAperta Then MsgBox "La form " & sForm & " e' APERTA", vbExclamation, "CONTROLLO FORM APERTA"
+    Set gest = Nothing
+End Sub

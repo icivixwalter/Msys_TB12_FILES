@@ -71,21 +71,21 @@ Public Function SERVIZI_TabelleOk_pf() As Boolean
     End If
 End Function
 
-Public Function SERVIZI_RegistraProgetto_pf(Optional ByVal progetto As String = vbNullString, _
+Public Function SERVIZI_RegistraProgetto_pf(Optional ByVal PROGETTO As String = vbNullString, _
                                             Optional ByVal titolo As String = vbNullString, _
                                             Optional ByVal percorsoDb As String = vbNullString, _
                                             Optional ByVal aggiornaPercorso As Boolean = False) As Boolean
 '#04# se il progetto manca lo crea; se c'e' aggiorna il percorso solo con aggiornaPercorso = True
     On Error GoTo ERRORE
-    If Len(progetto) = 0 Then progetto = SERVIZI_Progetto_pf()
+    If Len(PROGETTO) = 0 Then PROGETTO = SERVIZI_Progetto_pf()
     If Len(percorsoDb) = 0 Then percorsoDb = CurrentProject.FullName
-    If Len(titolo) = 0 Then titolo = "SERVIZI " & progetto
-    If DCount("*", SERVIZI_TAB_PROGETTI, "PROGETTO=" & Sq(progetto)) = 0 Then
+    If Len(titolo) = 0 Then titolo = "SERVIZI " & PROGETTO
+    If DCount("*", SERVIZI_TAB_PROGETTI, "PROGETTO=" & Sq(PROGETTO)) = 0 Then
         CurrentDb.Execute "INSERT INTO " & SERVIZI_TAB_PROGETTI & " (PROGETTO, TITOLO_FORM, PATH_DB, PAGINA_INIZIALE, ATTIVO, DATA_INS) " & _
-                          "VALUES (" & Sq(progetto) & ", " & Sq(titolo) & ", " & Sq(percorsoDb) & ", 1, True, Now())", dbFailOnError
+                          "VALUES (" & Sq(PROGETTO) & ", " & Sq(titolo) & ", " & Sq(percorsoDb) & ", 1, True, Now())", dbFailOnError
     ElseIf aggiornaPercorso Then
         CurrentDb.Execute "UPDATE " & SERVIZI_TAB_PROGETTI & " SET PATH_DB=" & Sq(percorsoDb) & ", DATA_MOD=Now() " & _
-                          "WHERE PROGETTO=" & Sq(progetto), dbFailOnError
+                          "WHERE PROGETTO=" & Sq(PROGETTO), dbFailOnError
     End If
     SERVIZI_RegistraProgetto_pf = True
     Exit Function
@@ -93,7 +93,7 @@ ERRORE:
     m_UltimoErrore_s = "#04# " & Err.Description
 End Function
 
-Public Function SERVIZI_ImpostaForm_pf(ByVal frm As Form, Optional ByVal progetto As String = vbNullString) As Long
+Public Function SERVIZI_ImpostaForm_pf(ByVal frm As Form, Optional ByVal PROGETTO As String = vbNullString) As Long
 '#05# restituisce il numero di pagine attive; -1 se il registro non e' disponibile o in caso di errore
     Dim rs As DAO.Recordset, i As Integer, k As Integer, nAttive As Long, iPrima As Integer, iIniziale As Integer
     Dim bOn(1 To SERVIZI_N_PAGINE) As Boolean, sCap(1 To SERVIZI_N_PAGINE) As String
@@ -101,19 +101,19 @@ Public Function SERVIZI_ImpostaForm_pf(ByVal frm As Form, Optional ByVal progett
     Dim sTitolo As String, sPos As String
     On Error GoTo ERRORE
     SERVIZI_ImpostaForm_pf = -1
-    If Len(progetto) = 0 Then progetto = SERVIZI_Progetto_pf()
+    If Len(PROGETTO) = 0 Then PROGETTO = SERVIZI_Progetto_pf()
     If Not SERVIZI_TabelleOk_pf() Then Exit Function
     '#05.01# progetto: al primo avvio si registra da solo
     sPos = "05.01"
-    If DCount("*", SERVIZI_TAB_PROGETTI, "PROGETTO=" & Sq(progetto)) = 0 Then SERVIZI_RegistraProgetto_pf progetto
+    If DCount("*", SERVIZI_TAB_PROGETTI, "PROGETTO=" & Sq(PROGETTO)) = 0 Then SERVIZI_RegistraProgetto_pf PROGETTO
     Set rs = CurrentDb.OpenRecordset("SELECT TITOLO_FORM, PAGINA_INIZIALE FROM " & SERVIZI_TAB_PROGETTI & _
-                                     " WHERE PROGETTO=" & Sq(progetto), dbOpenSnapshot)
+                                     " WHERE PROGETTO=" & Sq(PROGETTO), dbOpenSnapshot)
     If Not rs.EOF Then
         sTitolo = Nz(rs!TITOLO_FORM, vbNullString)
         iIniziale = Nz(rs!PAGINA_INIZIALE, 1)
     End If
     rs.Close
-    If Len(sTitolo) = 0 Then sTitolo = "SERVIZI " & progetto
+    If Len(sTitolo) = 0 Then sTitolo = "SERVIZI " & PROGETTO
     frm.Caption = sTitolo
     On Error Resume Next
     frm.Controls("LBL_TITOLO_01").Caption = sTitolo
@@ -121,12 +121,12 @@ Public Function SERVIZI_ImpostaForm_pf(ByVal frm As Form, Optional ByVal progett
     '#05.02# servizi attivi del progetto
     sPos = "05.02"
     Set rs = CurrentDb.OpenRecordset("SELECT ORDINE, CAPTION, SOTTOFORM, DESCRIZIONE FROM " & SERVIZI_TAB_SERVIZI & _
-                                     " WHERE PROGETTO=" & Sq(progetto) & " AND ATTIVO=True AND ORDINE BETWEEN 1 AND " & SERVIZI_N_PAGINE & _
+                                     " WHERE PROGETTO=" & Sq(PROGETTO) & " AND ATTIVO=True AND ORDINE BETWEEN 1 AND " & SERVIZI_N_PAGINE & _
                                      " ORDER BY ORDINE", dbOpenSnapshot)
     Do While Not rs.EOF
         k = rs!ORDINE
         bOn(k) = True
-        sCap(k) = Nz(rs!CAPTION, "Pagina " & k)
+        sCap(k) = Nz(rs!Caption, "Pagina " & k)
         sSub(k) = Nz(rs!SOTTOFORM, vbNullString)
         sTip(k) = Nz(rs!DESCRIZIONE, vbNullString)
         rs.MoveNext
@@ -142,8 +142,8 @@ Public Function SERVIZI_ImpostaForm_pf(ByVal frm As Form, Optional ByVal progett
         End If
     Next i
     If nAttive = 0 Then
-        ImpostaPagina frm, 1, "NESSUN SERVIZIO REGISTRATO PER " & progetto, vbNullString, _
-                      "Aggiungere le pagine nella tabella " & SERVIZI_TAB_SERVIZI & " (progetto " & progetto & ")"
+        ImpostaPagina frm, 1, "NESSUN SERVIZIO REGISTRATO PER " & PROGETTO, vbNullString, _
+                      "Aggiungere le pagine nella tabella " & SERVIZI_TAB_SERVIZI & " (progetto " & PROGETTO & ")"
         iPrima = 1
     End If
     '#05.04# pagina iniziale (se non attiva, la prima attiva)
@@ -163,15 +163,15 @@ ERRORE:
     SERVIZI_ImpostaForm_pf = -1
 End Function
 
-Public Function SERVIZI_ApriHelpPagina_pf(ByVal frm As Form, Optional ByVal progetto As String = vbNullString) As Boolean
+Public Function SERVIZI_ApriHelpPagina_pf(ByVal frm As Form, Optional ByVal PROGETTO As String = vbNullString) As Boolean
 '#06# help della pagina corrente; senza help registrato apre la guida della form unica (in TB12)
-    Dim rs As DAO.Recordset, k As Integer, sTipo As String, sOgg As String, sPag As String, f As String
+    Dim rs As DAO.Recordset, k As Integer, sTipo As String, sOgg As String, sPag As String, F As String
     On Error GoTo ERRORE
-    If Len(progetto) = 0 Then progetto = SERVIZI_Progetto_pf()
+    If Len(PROGETTO) = 0 Then PROGETTO = SERVIZI_Progetto_pf()
     k = PaginaCorrente(frm)
     If k > 0 And SERVIZI_TabelleOk_pf() Then
         Set rs = CurrentDb.OpenRecordset("SELECT HELP_TIPO, HELP_OGGETTO, HELP_PAGINA, SOTTOFORM FROM " & SERVIZI_TAB_SERVIZI & _
-                                         " WHERE PROGETTO=" & Sq(progetto) & " AND ORDINE=" & k, dbOpenSnapshot)
+                                         " WHERE PROGETTO=" & Sq(PROGETTO) & " AND ORDINE=" & k, dbOpenSnapshot)
         If Not rs.EOF Then
             sTipo = Nz(rs!HELP_TIPO, "FORM")
             sOgg = Nz(rs!HELP_OGGETTO, Nz(rs!SOTTOFORM, vbNullString))
@@ -180,18 +180,18 @@ Public Function SERVIZI_ApriHelpPagina_pf(ByVal frm As Form, Optional ByVal prog
         rs.Close
     End If
     If Len(sOgg) > 0 Then
-        f = TrovaHelp(sTipo, sOgg, sPag)
-        If Len(f) > 0 Then SERVIZI_ApriHelpPagina_pf = ApriFile(f): Exit Function
+        F = TrovaHelp(sTipo, sOgg, sPag)
+        If Len(F) > 0 Then SERVIZI_ApriHelpPagina_pf = ApriFile(F): Exit Function
     End If
     '#06.01# nessun help della pagina: guida della form unica (nel progetto o nel progetto base)
-    f = TrovaHelp("FORM", SERVIZI_FORM, "00_INDICE")
-    If Len(f) = 0 Then
+    F = TrovaHelp("FORM", SERVIZI_FORM, "00_INDICE")
+    If Len(F) = 0 Then
         MsgBox "Nessun help per questa pagina." & vbCrLf & _
                IIf(Len(sOgg) > 0, "Atteso: " & FileHelp(HELP_RadiceLocale(), sTipo, sOgg, sPag), _
                    "Indicare HELP_OGGETTO nella tabella " & SERVIZI_TAB_SERVIZI), vbInformation, "Help"
         Exit Function
     End If
-    SERVIZI_ApriHelpPagina_pf = ApriFile(f)
+    SERVIZI_ApriHelpPagina_pf = ApriFile(F)
     Exit Function
 ERRORE:
     MsgBox "Impossibile aprire l'help:" & vbCrLf & Err.Description, vbExclamation, "Help"
@@ -199,40 +199,40 @@ End Function
 
 Public Function SERVIZI_ApriHelpClassi_pf() As Boolean
 '#07# indice degli help delle classi: prima nel progetto base TB12, poi nel progetto corrente
-    Dim f As String
-    f = HELP_RadiceDiDb(SERVIZI_PercorsoTB12_pf()) & "INDICE_MODULE.html"
-    If Len(Dir$(f)) = 0 Then f = HELP_RadiceLocale() & "INDICE_MODULE.html"
-    If Len(Dir$(f)) = 0 Then
-        MsgBox "Indice degli help delle classi non trovato:" & vbCrLf & f & vbCrLf & vbCrLf & _
+    Dim F As String
+    F = HELP_RadiceDiDb(SERVIZI_PercorsoTB12_pf()) & "INDICE_MODULE.html"
+    If Len(Dir$(F)) = 0 Then F = HELP_RadiceLocale() & "INDICE_MODULE.html"
+    If Len(Dir$(F)) = 0 Then
+        MsgBox "Indice degli help delle classi non trovato:" & vbCrLf & F & vbCrLf & vbCrLf & _
                "Generare le pagine con OBJECT\HTML\GENERA_HELP_HTML.bat del progetto Msys_TB12_FILES", vbExclamation, "Help classi"
         Exit Function
     End If
-    SERVIZI_ApriHelpClassi_pf = ApriFile(f)
+    SERVIZI_ApriHelpClassi_pf = ApriFile(F)
 End Function
 
 Public Function SERVIZI_ApriHelpOggetto_pf(ByVal sTipo As String, ByVal sOgg As String, Optional ByVal sPag As String = "00_INDICE") As Boolean
 '#11# help di un oggetto (es. "FORM", Me.Name, "01_NAVIGAZIONE"): cerca la pagina nel progetto corrente, poi nel
 '     progetto base TB12; se la pagina manca apre l'indice 00 dell'oggetto. Cosi' un help scritto una volta in TB12
 '     funziona in tutti i progetti in cui l'oggetto e' stato distribuito.
-    Dim f As String
-    f = TrovaHelp(sTipo, sOgg, sPag)
-    If Len(f) = 0 Then
+    Dim F As String
+    F = TrovaHelp(sTipo, sOgg, sPag)
+    If Len(F) = 0 Then
         MsgBox "Help non trovato per " & sOgg & " (" & sPag & ")." & vbCrLf & vbCrLf & "Cercato in:" & vbCrLf & _
                FileHelp(HELP_RadiceLocale(), sTipo, sOgg, sPag) & vbCrLf & _
                FileHelp(HELP_RadiceDiDb(SERVIZI_PercorsoTB12_pf()), sTipo, sOgg, sPag), vbInformation, "Help"
         Exit Function
     End If
-    SERVIZI_ApriHelpOggetto_pf = ApriFile(f)
+    SERVIZI_ApriHelpOggetto_pf = ApriFile(F)
 End Function
 
-Public Function SERVIZI_ImportaPagineDaForm_pf(ByVal nomeForm As String, Optional ByVal progetto As String = vbNullString, _
+Public Function SERVIZI_ImportaPagineDaForm_pf(ByVal nomeForm As String, Optional ByVal PROGETTO As String = vbNullString, _
                                                Optional ByVal nomeTab As String = vbNullString) As Long
 '#08# legge una form a schede del database corrente e registra una riga per pagina (didascalia + sottomaschera).
 '     Le pagine gia' registrate (stesso PROGETTO e ORDINE) non vengono toccate. Restituisce le righe aggiunte; -1 se errore
     Dim frm As Form, c As Control, ctlTab As Control, pg As Page, c2 As Control
     Dim k As Integer, sCap As String, sSub As String, n As Long, bAperta As Boolean
     On Error GoTo ERRORE
-    If Len(progetto) = 0 Then progetto = SERVIZI_Progetto_pf()
+    If Len(PROGETTO) = 0 Then PROGETTO = SERVIZI_Progetto_pf()
     If Not SERVIZI_TabelleOk_pf() Then SERVIZI_ImportaPagineDaForm_pf = -1: Exit Function
     DoCmd.OpenForm nomeForm, acDesign, , , , acHidden
     bAperta = True
@@ -254,9 +254,9 @@ Public Function SERVIZI_ImportaPagineDaForm_pf(ByVal nomeForm As String, Optiona
         sCap = pg.Caption
         If Len(sCap) > 0 Or Len(sSub) > 0 Then
             If Len(sCap) = 0 Then sCap = pg.Name
-            If DCount("*", SERVIZI_TAB_SERVIZI, "PROGETTO=" & Sq(progetto) & " AND ORDINE=" & k) = 0 Then
+            If DCount("*", SERVIZI_TAB_SERVIZI, "PROGETTO=" & Sq(PROGETTO) & " AND ORDINE=" & k) = 0 Then
                 CurrentDb.Execute "INSERT INTO " & SERVIZI_TAB_SERVIZI & " (PROGETTO, ORDINE, CAPTION, SOTTOFORM, HELP_TIPO, HELP_OGGETTO, " & _
-                                  "HELP_PAGINA, ATTIVO, DATA_INS, NOTE) VALUES (" & Sq(progetto) & ", " & k & ", " & Sq(sCap) & ", " & _
+                                  "HELP_PAGINA, ATTIVO, DATA_INS, NOTE) VALUES (" & Sq(PROGETTO) & ", " & k & ", " & Sq(sCap) & ", " & _
                                   SqN(sSub) & ", 'FORM', " & SqN(sSub) & ", '00_INDICE', True, Now(), " & _
                                   Sq("importata dalla form " & nomeForm) & ")", dbFailOnError
                 n = n + 1
@@ -273,7 +273,7 @@ ERRORE:
     Resume USCITA
 End Function
 
-Public Function SERVIZI_Distribuisci_pf(ByVal percorsoDb As String, Optional ByVal progetto As String = vbNullString, _
+Public Function SERVIZI_Distribuisci_pf(ByVal percorsoDb As String, Optional ByVal PROGETTO As String = vbNullString, _
                                         Optional ByVal titolo As String = vbNullString) As String
 '#09# da eseguire nel progetto base TB12 (anche dalla form unica aperta). Il database di destinazione deve essere CHIUSO.
 '     REGOLA: nella destinazione si CANCELLA ogni oggetto TB12 (nome Msys_TB12*) e si RICOSTRUISCE tutto da TB12:
@@ -295,12 +295,12 @@ Public Function SERVIZI_Distribuisci_pf(ByVal percorsoDb As String, Optional ByV
 '     #09.08# chiusura dell'istanza (forzata se non si chiude da sola)
 '     #09.09# collegamenti alle tabelle TB12 e registrazione del progetto
 '     Restituisce il riepilogo, una riga per operazione (OK, TOLTO, AVVISO, ERRORE).
-    Dim rs As DAO.Recordset, app As Object, oFile As MSys_TB12_Cls02_FILE, oDb As MSys_TB12_Cls03_DATABASE
+    Dim rs As DAO.Recordset, app As Object, oFile As MSys_TB12_Cls02_clsFileSystem, oDb As MSys_TB12_Cls03_DATABASE
     Dim dbTest As DAO.Database, dbD As DAO.Database, td As DAO.TableDef, sRep As String, nErr As Long, sPos As String, sBk As String, sE As String
     Dim sAz As String, sTipo As String, sNome As String, nTipo As Long, lPid As Long, bComp As Boolean
     Dim colTab As New Collection, colIns As New Collection, colDel As New Collection, colEsc As New Collection
     Dim colTogli As New Collection, colNo As New Collection, v As Variant, w As Variant, i As Long, nTolti As Long
-    Dim dbS As DAO.Database
+    Dim dbs As DAO.Database
     On Error GoTo ERRORE
     '#09.01# controlli
     sPos = "09.01"
@@ -318,13 +318,13 @@ Public Function SERVIZI_Distribuisci_pf(ByVal percorsoDb As String, Optional ByV
         Exit Function
     End If
     dbTest.Close: Set dbTest = Nothing
-    If Len(progetto) = 0 Then
-        progetto = Mid$(percorsoDb, InStrRev(percorsoDb, "\") + 1)
-        progetto = Left$(progetto, InStrRev(progetto, ".") - 1)
+    If Len(PROGETTO) = 0 Then
+        PROGETTO = Mid$(percorsoDb, InStrRev(percorsoDb, "\") + 1)
+        PROGETTO = Left$(PROGETTO, InStrRev(PROGETTO, ".") - 1)
     End If
     '#09.02# copia di sicurezza
     sPos = "09.02"
-    Set oFile = New MSys_TB12_Cls02_FILE
+    Set oFile = New MSys_TB12_Cls02_clsFileSystem
     sBk = oFile.UnisciPercorso(oFile.GetFolderPath(percorsoDb), "BACKUP_TB12_DISTRIBUISCI_" & Format$(Now, "yyyy_mm_dd_hh_nn_ss"))
     If Not oFile.CopiaFile(percorsoDb, oFile.UnisciPercorso(sBk, oFile.GetFileName(percorsoDb))) Then
         SERVIZI_Distribuisci_pf = "ERRORE: copia di sicurezza non riuscita, nessuna modifica fatta. " & oFile.UltimoErrore: Exit Function
@@ -336,7 +336,7 @@ Public Function SERVIZI_Distribuisci_pf(ByVal percorsoDb As String, Optional ByV
     Set rs = CurrentDb.OpenRecordset("SELECT AZIONE, TIPO, NOME FROM " & SERVIZI_TAB_OGGETTI & _
                                      " WHERE ATTIVO=True ORDER BY ORDINE, ID", dbOpenSnapshot)
     Do While Not rs.EOF
-        sAz = UCase$(Nz(rs!AZIONE, "INSTALLA")): sTipo = UCase$(Nz(rs!TIPO, vbNullString)): sNome = Nz(rs!NOME, vbNullString)
+        sAz = UCase$(Nz(rs!AZIONE, "INSTALLA")): sTipo = UCase$(Nz(rs!tipo, vbNullString)): sNome = Nz(rs!nome, vbNullString)
         nTipo = TipoAccessDi(sTipo)
         If sAz = "COLLEGA" Then
             AggiungiUnico colTab, Array("TABLE", sNome, 0), "0|" & UCase$(sNome)
@@ -361,13 +361,13 @@ Public Function SERVIZI_Distribuisci_pf(ByVal percorsoDb As String, Optional ByV
         Next w
     Next i
     '#09.03.03# tutte le tabelle LOCALI Msys_TB12* di TB12 da collegare
-    Set dbS = CurrentDb
-    For Each td In dbS.TableDefs
+    Set dbs = CurrentDb
+    For Each td In dbs.TableDefs
         If DaCopiareTB12(td.Name) And Len(td.Connect) = 0 And (td.Attributes And dbSystemObject) = 0 Then
             AggiungiUnico colTab, Array("TABLE", td.Name, 0), "0|" & UCase$(td.Name)
         End If
     Next td
-    Set td = Nothing: Set dbS = Nothing
+    Set td = Nothing: Set dbs = Nothing
     '#09.04# seconda istanza di Access sul database di destinazione
     sPos = "09.04"
     Set app = CreateObject("Access.Application")
@@ -465,10 +465,10 @@ Public Function SERVIZI_Distribuisci_pf(ByVal percorsoDb As String, Optional ByV
             sRep = sRep & "ERRORE  apertura per i collegamenti  " & oDb.UltimoErrore & vbCrLf: nErr = nErr + 1
         End If
     End If
-    If SERVIZI_RegistraProgetto_pf(progetto, titolo, percorsoDb, True) Then
-        sRep = sRep & "OK      progetto " & progetto & " registrato" & vbCrLf
+    If SERVIZI_RegistraProgetto_pf(PROGETTO, titolo, percorsoDb, True) Then
+        sRep = sRep & "OK      progetto " & PROGETTO & " registrato" & vbCrLf
     Else
-        sRep = sRep & "ERRORE  registrazione " & progetto & "  " & m_UltimoErrore_s & vbCrLf: nErr = nErr + 1
+        sRep = sRep & "ERRORE  registrazione " & PROGETTO & "  " & m_UltimoErrore_s & vbCrLf: nErr = nErr + 1
     End If
     SERVIZI_Distribuisci_pf = IIf(nErr = 0, "DISTRIBUZIONE COMPLETATA", "DISTRIBUZIONE CON " & nErr & " ERRORI") & _
                               " -> " & percorsoDb & vbCrLf & sRep
@@ -554,14 +554,14 @@ End Function
 
 Private Function TrovaHelp(ByVal sTipo As String, ByVal sOgg As String, ByVal sPag As String) As String
 '   ordine: progetto corrente (pagina, indice 00), progetto base TB12 (pagina, indice 00); vuoto se non trovato
-    Dim r(1 To 2) As String, i As Integer, f As String
+    Dim r(1 To 2) As String, i As Integer, F As String
     r(1) = HELP_RadiceLocale()
     r(2) = HELP_RadiceDiDb(SERVIZI_PercorsoTB12_pf())
     For i = 1 To 2
-        f = FileHelp(r(i), sTipo, sOgg, sPag)
-        If Len(Dir$(f)) > 0 Then TrovaHelp = f: Exit Function
-        f = FileHelp(r(i), sTipo, sOgg, "00_INDICE")
-        If Len(Dir$(f)) > 0 Then TrovaHelp = f: Exit Function
+        F = FileHelp(r(i), sTipo, sOgg, sPag)
+        If Len(Dir$(F)) > 0 Then TrovaHelp = F: Exit Function
+        F = FileHelp(r(i), sTipo, sOgg, "00_INDICE")
+        If Len(Dir$(F)) > 0 Then TrovaHelp = F: Exit Function
     Next i
 End Function
 
@@ -569,13 +569,13 @@ Private Function FileHelp(ByVal radice As String, ByVal sTipo As String, ByVal s
     FileHelp = radice & UCase$(sTipo) & "\" & sOgg & "\" & sOgg & "_HELP_" & sPag & ".html"
 End Function
 
-Private Function ApriFile(ByVal f As String) As Boolean
+Private Function ApriFile(ByVal F As String) As Boolean
     On Error GoTo ERRORE
-    Application.FollowHyperlink f
+    Application.FollowHyperlink F
     ApriFile = True
     Exit Function
 ERRORE:
-    MsgBox "Impossibile aprire:" & vbCrLf & f & vbCrLf & vbCrLf & Err.Description, vbExclamation, "Help"
+    MsgBox "Impossibile aprire:" & vbCrLf & F & vbCrLf & vbCrLf & Err.Description, vbExclamation, "Help"
 End Function
 
 Private Function Sq(ByVal s As String) As String
@@ -727,4 +727,24 @@ Private Function NomiOggetti(ByVal app As Object, ByVal nTipo As Long) As Collec
     Next o
     Set o = Nothing: Set col = Nothing
     Set NomiOggetti = res
+End Function
+
+Private Function MasterPlanDiDb(ByVal percorsoDb As String) As String
+'   <progetto>\MDB\nome.mdb  ->  <progetto>\MASTER_PLAN\MSys_TB12_00_MASTER_PLAN.html
+    Dim p As String
+    p = Left$(percorsoDb, InStrRev(percorsoDb, "\") - 1)
+    MasterPlanDiDb = Left$(p, InStrRev(p, "\")) & "MASTER_PLAN\MSys_TB12_00_MASTER_PLAN.html"
+End Function
+
+Public Function SERVIZI_ApriMasterPlan_pf() As Boolean
+'#12# master plan del progetto base TB12: prima nella cartella di TB12 (dal collegamento), poi nel progetto corrente
+    Dim F As String
+    F = MasterPlanDiDb(SERVIZI_PercorsoTB12_pf())
+    If Len(Dir$(F)) = 0 Then F = MasterPlanDiDb(CurrentProject.FullName)
+    If Len(Dir$(F)) = 0 Then
+        MsgBox "Master plan non trovato:" & vbCrLf & F & vbCrLf & vbCrLf & _
+               "Generare l'html con MASTER_PLAN\STRUMENTI\GENERA_HTML.bat del progetto Msys_TB12_FILES", vbExclamation, "Master plan"
+        Exit Function
+    End If
+    SERVIZI_ApriMasterPlan_pf = ApriFile(F)
 End Function

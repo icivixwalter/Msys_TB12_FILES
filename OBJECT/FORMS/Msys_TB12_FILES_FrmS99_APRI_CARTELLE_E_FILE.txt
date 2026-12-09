@@ -700,7 +700,7 @@ Option Explicit
 '             altrimenti la cartella del database.
 '  DATABASE : il database del progetto, i BACKEND (database delle sue tabelle collegate), il REGISTRO TB12
 '             e gli altri database della sua cartella (es. frontend GE_...).
-'  CLASSE   : MSys_TB12_Cls02_FILE (elenchi, apertura con ShellExecuteW, proprieta', finestre di scelta)
+'  CLASSE   : MSys_TB12_Cls02_clsFileSystem (elenchi, apertura con ShellExecuteW, proprieta', finestre di scelta)
 '  MODULO   : MSys_TB12_Mdl03_SERVIZI (registro dei progetti, help)
 '  HELP     : OBJECT\HTML\FORM\Msys_TB12_FILES_FrmS99_APRI_CARTELLE_E_FILE\  (nel progetto o in TB12)
 '             00_INDICE generale, 01_NAVIGAZIONE, 02_DATABASE, 03_PULSANTI
@@ -713,7 +713,7 @@ Option Explicit
 '==================================================================================================
 
 '#01# variabili ------------------------------------------------------------------------------------
-Private m_File As MSys_TB12_Cls02_FILE
+Private m_File As MSys_TB12_Cls02_clsFileSystem
 Private m_DbProgetto_s As String      ' database principale del progetto scelto
 Private m_CartProg_s As String        ' cartella del progetto (sopra MDB)
 Private m_CartDb_s As String          ' cartella del database del progetto
@@ -727,7 +727,7 @@ Private m_IdLista As Long            ' identificativo unico a ogni riempimento d
 
 '#02# apertura e chiusura ---------------------------------------------------------------------------
 Private Sub Form_Load()
-    Set m_File = New MSys_TB12_Cls02_FILE
+    Set m_File = New MSys_TB12_Cls02_clsFileSystem
     CaricaProgetti
     Me.Cbo_PROGETTO = SERVIZI_Progetto_pf()
     ImpostaProgetto CurrentProject.FullName

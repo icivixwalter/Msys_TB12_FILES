@@ -2,7 +2,7 @@ VERSION 1.0 CLASS
 BEGIN
   MultiUse = -1  'True
 END
-Attribute VB_Name = "MSys_TB12_Cls02_FILE"
+Attribute VB_Name = "MSys_TB12_Cls02_clsFileSystem"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
@@ -10,14 +10,15 @@ Attribute VB_Exposed = False
 Option Compare Database
 Option Explicit
 '==================================================================================================
-'  CLASSE    : MSys_TB12_Cls02_FILE
+'  CLASSE    : MSys_TB12_Cls02_clsFileSystem
 '  PROGETTO  : MSys_TB12_FILES  (mini-progetto TB12 - gestione file e cartelle)
 '  SCOPO     : file e cartelle con API Windows UNICODE a 32 e 64 bit, percorsi fino a 32.767
 '              caratteri (prefisso \\?\), attributi, date, dimensioni, elenchi, apertura con
 '              l'applicazione predefinita, finestre di selezione (Application.FileDialog).
 '  SOSTITUISCE: Msys_TB12_FILES_CLASSE_clsFileSystem e CLASSE_clsFileSystem (stessi nomi pubblici)
+'  NOME       : rinominata da MSys_TB12_Cls02_FILE (merge del 2026-12-09, vedi #07.00#)
 '  DIPENDENZE: nessuna. La classe si importa da sola in qualsiasi progetto Access.
-'  LOG       : <cartella del database>\Logs\MSys_TB12_Cls02_FILE_AAAA_MM_GG.txt
+'  LOG       : <cartella del database>\Logs\MSys_TB12_Cls02_clsFileSystem_AAAA_MM_GG.txt
 '              riga = data ora | Classe | Funzione | Pos: SS.PP.ss | Esito | testo  (identica in Debug.Print)
 '  VERSIONE  : 1.0 - 2026-11-15
 '--------------------------------------------------------------------------------------------------
@@ -79,7 +80,7 @@ Option Explicit
 '##################################################################################################
 
 '//#01.01# = costanti generali, attributi e codici di errore Windows
-Private Const NOME_CLASSE As String = "MSys_TB12_Cls02_FILE"
+Private Const NOME_CLASSE As String = "MSys_TB12_Cls02_clsFileSystem"
 Private Const MAX_PATH As Long = 260
 Private Const PREFISSO_LUNGO As String = "\\?\"
 Private Const PREFISSO_UNC As String = "\\?\UNC\"
@@ -613,6 +614,29 @@ End Function
 '## #07# ATTRIBUTI_E_PROPRIETA = attributi, dimensione, date, scheda proprieta'
 '##################################################################################################
 
+'//#07.00# = MERGE da CLASSE_clsFileSystem (2026-12-09): verifica esistenza file e cartella con percorso lungo, e percorso per FSO.
+'//   GetFileAttributesExLong e GetFileAttributesText non sono state portate: la classe usa gia' LeggiAttributi/AttributiFile/AttributiTesto,
+'//   che leggono la struttura completa (la versione vecchia scriveva 36 byte in una variabile Long).
+Private Function FileEsisteLongPath(ByVal filePath As String) As Boolean
+    FileEsisteLongPath = (AttributiFile(filePath) <> -1) And ((AttributiFile(filePath) And &H10) = 0)
+End Function
+
+Private Function CartellaEsisteLongPath(ByVal cartellaPath As String) As Boolean
+    CartellaEsisteLongPath = (AttributiFile(cartellaPath) <> -1) And ((AttributiFile(cartellaPath) And &H10) <> 0)
+End Function
+
+Private Function NormalizzaPercorsoFSO(ByVal percorso As String) As String
+'//#07.00.01# = percorso per FSO: toglie il prefisso \\?\ (e \\?\UNC\ diventa \\)
+Dim s As String
+    s = Trim$(percorso)
+    If Len(s) = 0 Then Exit Function
+    If Left$(s, 4) = PREFISSO_LUNGO Then
+        s = Mid$(s, 5)
+        If Left$(s, 4) = "UNC\" Then s = "\\" & Mid$(s, 5)
+    End If
+    NormalizzaPercorsoFSO = s
+End Function
+
 '//#07.01# = attributi: valore numerico (-1 se il file non esiste) e descrizione in italiano
 Public Function AttributiFile(ByVal Percorso As String) As Long
 Dim uDati As WIN32_FILE_ATTRIBUTE_DATA
@@ -845,7 +869,7 @@ End Function
 
 
 '##################################################################################################
-'## #90# LOG_INTERNO = scrittura del log della classe in <db>\Logs\MSys_TB12_Cls02_FILE_AAAA_MM_GG.txt
+'## #90# LOG_INTERNO = scrittura del log della classe in <db>\Logs\MSys_TB12_Cls02_clsFileSystem_AAAA_MM_GG.txt
 '##################################################################################################
 
 Private Sub LOG_Scrivi(ByVal sFunz As String, ByVal sPos As String, ByVal sEsito As String, ByVal sTesto As String)
